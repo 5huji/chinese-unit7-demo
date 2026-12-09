@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#0F766E">
 <link rel="manifest" href="manifest.json">
-<title>第七单元《自然之趣》· 五上语文通关手账</title>
+<title>第七单元《自然之趣》· 五上语文通关手账 v2.0</title>
 <style>
   :root {
     --bg: #F6F7F2;
@@ -36,7 +36,7 @@
     background: var(--bg);
     color: var(--ink);
     line-height: 1.65;
-    padding-bottom: 52px;
+    padding-bottom: 48px;
   }
 
   /* === TOPBAR === */
@@ -47,34 +47,31 @@
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     box-shadow: 0 3px 14px rgba(15,118,110,.22);
   }
-  .topbar h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: .2px; }
+  .topbar h1 { margin: 0; font-size: 17px; font-weight: 800; }
   .topbar .sub { font-size: 11.5px; opacity: .9; margin-top: 2px; }
-  .topbar-right { display: flex; align-items: center; gap: 8px; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .star-pill {
     border: 1.5px solid rgba(254,240,138,.85);
     background: linear-gradient(135deg, rgba(245,158,11,.96), rgba(217,119,6,.96));
     color: #FFFBEB; border-radius: 999px; padding: 6px 12px;
     font-size: 13px; font-weight: 900; cursor: pointer;
-    box-shadow: 0 2px 8px rgba(180,83,9,.3);
-    display: inline-flex; align-items: center; gap: 4px;
   }
-  .star-pill:active { transform: scale(.96); }
   .top-btn {
     border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.15);
     color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
   }
 
-  .wrap { max-width: 980px; margin: 0 auto; padding: 14px 14px 28px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 14px 14px 28px; }
 
-  /* === STEPPER === */
+  /* === 2-STEP NAV === */
   .stage-nav {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
     background: #E8ECE7; padding: 6px; border-radius: 16px; margin-bottom: 14px;
   }
   .stage-tab {
-    border: 0; background: transparent; border-radius: 12px; padding: 10px 6px;
-    font-size: 13.5px; font-weight: 800; color: #475569; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 2px; transition: .18s;
+    border: 0; background: transparent; border-radius: 12px; padding: 10px 8px;
+    font-size: 14px; font-weight: 800; color: #475569; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
   }
   .stage-tab small { font-size: 11px; font-weight: 600; opacity: .82; }
   .stage-tab.active { background: #fff; color: var(--brand); box-shadow: 0 3px 10px rgba(15,23,42,.08); }
@@ -83,7 +80,7 @@
   .stage-panel { display: none; }
   .stage-panel.active { display: block; }
 
-  /* === COMMON CARDS & BUTTONS === */
+  /* === COMMON === */
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 3px 12px rgba(15,23,42,.04);
@@ -97,79 +94,31 @@
   .tag.err { background: var(--red-soft); color: var(--red); }
   .tag.gold { background: var(--amber-soft); color: #B45309; }
   .tag.blue { background: var(--blue-soft); color: var(--blue); }
+  .tag.revive { background: #FCE7F3; color: #BE185D; }
 
   .primary-btn {
-    border: 0; border-radius: 14px; padding: 12px 22px; font-size: 15px; font-weight: 800;
+    border: 0; border-radius: 14px; padding: 11px 20px; font-size: 14.5px; font-weight: 800;
     background: linear-gradient(135deg, #0F766E, #115E59); color: #fff; cursor: pointer;
-    box-shadow: 0 6px 16px rgba(15,118,110,.26);
   }
-  .primary-btn:active { transform: scale(.98); }
   .green-btn {
-    border: 0; border-radius: 14px; padding: 12px 22px; font-size: 15px; font-weight: 800;
+    border: 0; border-radius: 14px; padding: 11px 20px; font-size: 14.5px; font-weight: 800;
     background: linear-gradient(135deg, #16A34A, #15803D); color: #fff; cursor: pointer;
-    box-shadow: 0 6px 16px rgba(22,163,74,.25);
   }
   .ghost-btn {
     border: 1.5px solid #CBD5E1; background: #fff; color: #334155;
-    border-radius: 12px; padding: 9px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    border-radius: 12px; padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
   .refresh-btn {
     border: 1.5px solid #99F6E4; background: #F0FDFA; color: #0F766E;
     border-radius: 12px; padding: 8px 13px; font-size: 13px; font-weight: 800; cursor: pointer;
   }
-  .refresh-btn:active { transform: scale(.97); }
   .ai-btn {
     border: 0; border-radius: 10px; padding: 7px 12px; font-size: 12.5px; font-weight: 800;
     background: linear-gradient(135deg, #6366F1, #4F46E5); color: #fff; cursor: pointer;
   }
   .ai-btn:disabled { opacity: .6; cursor: wait; }
 
-  /* === STAGE 1 WARMUP === */
-  .warmup-hero {
-    background: linear-gradient(135deg, #F0FDFA 0%, #FFFDF7 100%);
-    border: 1.5px solid #99F6E4;
-  }
-  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
-  .why-item { background: #fff; border: 1px solid #E2E8F0; border-radius: 13px; padding: 11px 13px; font-size: 13.5px; }
-  .why-item > strong:first-child { display: block; color: var(--brand-dark); margin-bottom: 3px; font-size: 14px; }
-
-  .warmup-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 12px; margin-bottom: 14px; }
-  .w-card {
-    background: #fff; border: 2px solid var(--border); border-radius: 18px; padding: 14px;
-    display: flex; flex-direction: column; gap: 10px; transition: .2s;
-  }
-  .w-card.awakened { border-color: #22C55E; background: #F0FDF4; }
-  .w-head { display: flex; justify-content: space-between; align-items: center; }
-  .w-head h3 { margin: 0; font-size: 15.5px; }
-  .w-stage {
-    background: var(--paper); border: 1px solid #E5E7EB; border-radius: 12px; padding: 11px 12px;
-    min-height: 126px; font-size: 13.5px; display: flex; flex-direction: column; justify-content: center; gap: 6px;
-  }
-  .season-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .season-chip {
-    border-radius: 9px; padding: 6px 8px; background: #F8FAFC; border: 1px solid #E2E8F0;
-    font-size: 12.5px; font-weight: 700;
-  }
-  .season-chip b { color: var(--brand); }
-  .hl-dyn { background: #FEE2E2; color: #B91C1C; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
-  .hl-sta { background: #DBEAFE; color: #1D4ED8; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
-  .char-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .char-cell {
-    background: #FFFBEB; border: 1.5px solid #FCD34D; border-radius: 9px; text-align: center;
-    padding: 5px 3px; font-size: 12px; font-weight: 700;
-  }
-  .char-cell big { display: block; font-size: 19px; color: #B91C1C; line-height: 1.25; }
-
-  .tier-launch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
-  .tier-launch-btn {
-    border: 2px solid var(--border); background: #fff; border-radius: 16px; padding: 14px 16px;
-    text-align: left; cursor: pointer; transition: .18s;
-  }
-  .tier-launch-btn.basic { border-color: #86EFAC; background: linear-gradient(135deg, #F0FDF4, #FFFFFF); }
-  .tier-launch-btn.standard { border-color: #99F6E4; background: linear-gradient(135deg, #F0FDFA, #FFFFFF); }
-  .tier-launch-btn:active { transform: scale(.98); }
-
-  /* === STAGE 2 ONE-QUESTION EXAM === */
+  /* === EXAM TOPBAR === */
   .exam-topbar {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 10px 14px; margin-bottom: 12px;
@@ -189,9 +138,16 @@
     box-shadow: 0 6px 20px rgba(15,23,42,.05); margin-bottom: 12px;
   }
   .q-stem { font-size: 17.5px; font-weight: 700; margin: 10px 0 12px; color: #0F172A; line-height: 1.75; }
+  .prompt-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0 10px;
+  }
   .pinyin-banner {
     display: inline-block; background: #FEF3C7; border: 1.5px solid #FCD34D; color: #92400E;
-    padding: 4px 12px; border-radius: 10px; font-size: 18px; font-weight: 800; letter-spacing: 1px; margin-right: 6px;
+    padding: 5px 14px; border-radius: 10px; font-size: 19px; font-weight: 800; letter-spacing: 1px;
+  }
+  .speak-btn {
+    border: 1.5px solid #99F6E4; background: #F0FDFA; color: #0F766E;
+    border-radius: 10px; padding: 7px 13px; font-size: 13.5px; font-weight: 800; cursor: pointer;
   }
   .passage-box {
     background: var(--paper); border-left: 4px solid var(--brand); border-radius: 12px;
@@ -203,8 +159,7 @@
   .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
   .choice-btn {
     border: 2px solid #CBD5E1; background: #fff; border-radius: 14px; padding: 13px 15px;
-    text-align: left; font-size: 15.5px; font-weight: 700; color: var(--ink); cursor: pointer;
-    line-height: 1.5; transition: .12s;
+    text-align: left; font-size: 15.5px; font-weight: 700; color: var(--ink); cursor: pointer; line-height: 1.5;
   }
   .choice-btn.selected { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); }
   .tf-row { display: flex; gap: 12px; margin-top: 10px; }
@@ -215,15 +170,14 @@
   .tf-btn.selected { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); }
 
   .sub-q-block {
-    background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 14px;
-    padding: 12px 14px; margin-top: 12px;
+    background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 14px; padding: 12px 14px; margin-top: 12px;
   }
   .sub-q-title { font-size: 14.5px; font-weight: 800; color: var(--brand-dark); margin-bottom: 8px; }
 
-  /* === TIANZIGE HANDWRITING PAD === */
+  /* === BLIND TIANZIGE & SELF-CHECK === */
   .tianzige-box {
-    margin-top: 14px; border: 1.5px dashed #0F766E; border-radius: 16px;
-    background: #FFFDF7; padding: 10px 12px;
+    margin-top: 10px; border: 1.5px dashed #0F766E; border-radius: 16px;
+    background: #FFFDF7; padding: 12px 14px;
   }
   .tz-bar {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
@@ -234,9 +188,24 @@
   }
   .tz-tool.active { background: var(--brand); color: #fff; border-color: var(--brand); }
   .tz-canvas {
-    width: 100%; height: 150px; display: block; border-radius: 12px; border: 1.5px solid #CBD5E1;
+    width: 100%; height: 155px; display: block; border-radius: 12px; border: 1.5px solid #CBD5E1;
     touch-action: none; cursor: crosshair; background: #FFFFFF;
   }
+  .verify-bar {
+    margin-top: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .std-reveal-box {
+    margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+    background: #FEFCE8; border: 1.5px solid #FDE047;
+  }
+  .std-word { font-size: 24px; font-weight: 900; color: #B91C1C; letter-spacing: 4px; margin: 4px 0; }
+  .judge-row { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+  .judge-btn {
+    flex: 1; min-width: 140px; border: 2px solid #CBD5E1; background: #fff; border-radius: 12px;
+    padding: 10px 12px; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .judge-btn.ok-sel { border-color: #16A34A; background: #DCFCE7; color: #166534; }
+  .judge-btn.err-sel { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
   .ai-review-box {
     margin-top: 8px; padding: 9px 12px; border-radius: 11px;
     background: #EEF2FF; border: 1px solid #C7D2FE; font-size: 13.5px; color: #1E1B4B;
@@ -246,7 +215,7 @@
 
   .nav-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
 
-  /* === STAGE 3 SCORE + DIFFERENTIATED MICRO-LOOP === */
+  /* === STAGE 2: REPORT + DIRECT REPAIR CARDS === */
   .score-banner {
     background: linear-gradient(135deg, #0F766E, #115E59); color: #fff;
     border-radius: 20px; padding: 18px 20px; margin-bottom: 14px;
@@ -258,95 +227,28 @@
     background: rgba(254,243,199,.22); border: 1.5px solid rgba(254,240,138,.78);
     color: #FEF08A; border-radius: 999px; padding: 6px 13px; font-size: 13.5px; font-weight: 900; margin-top: 6px;
   }
-
-  .kp-radar { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; margin-bottom: 14px; }
-  .kp-chip {
-    border: 2px solid var(--border); background: #fff; border-radius: 14px; padding: 10px 11px;
-    text-align: left; cursor: pointer; transition: .15s;
+  .repair-card {
+    background: #fff; border: 2px solid #FCA5A5; border-radius: 20px; padding: 16px 18px; margin-bottom: 14px;
   }
-  .kp-chip.weak { border-color: #FCA5A5; background: #FEF2F2; }
-  .kp-chip.fixed { border-color: #86EFAC; background: #F0FDF4; }
-  .kp-chip.active { box-shadow: 0 0 0 3px rgba(15,118,110,.22); border-color: var(--brand); }
-  .kp-chip .ktitle { font-size: 13px; font-weight: 800; display: block; margin-top: 4px; }
-
-  .micro-shell {
-    background: #fff; border: 2px solid #99F6E4; border-radius: 20px; padding: 18px;
-    box-shadow: 0 8px 24px rgba(15,118,110,.07); margin-bottom: 14px;
-  }
-  .mode-badge {
-    display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800;
-    padding: 4px 10px; border-radius: 999px;
-  }
-  .mode-card { background: #FEF3C7; color: #92400E; }
-  .mode-video { background: #EDE9FE; color: #5B21B6; }
-  .mode-method { background: #DBEAFE; color: #1E40AF; }
-
-  /* 10s Contrast Memory Cards */
-  .contrast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
-  .contrast-card {
-    background: var(--paper); border: 1.5px solid #E2E8F0; border-radius: 14px; padding: 12px 13px;
-  }
-  .cc-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; font-size: 15px; font-weight: 800; }
-  .cc-good { background: var(--green-soft); color: var(--green); padding: 2px 8px; border-radius: 7px; }
-  .cc-bad { background: var(--red-soft); color: var(--red); padding: 2px 8px; border-radius: 7px; text-decoration: line-through; }
-  .cc-tip { font-size: 13px; color: #475569; }
+  .repair-card.done { border-color: #86EFAC; background: #F0FDF4; }
   .mnemonic-box {
     background: #FEFCE8; border: 1.5px solid #FDE047; border-radius: 12px;
-    padding: 10px 14px; font-size: 14.5px; font-weight: 800; color: #854D0E; margin: 10px 0;
+    padding: 10px 14px; font-size: 14px; font-weight: 800; color: #854D0E; margin: 10px 0;
   }
-
-  /* Poem Video Theater (KP3) */
-  .poem-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
-  .poem-tab {
-    border: 1.5px solid #CBD5E1; background: #fff; color: #334155; border-radius: 999px;
-    padding: 7px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer;
-  }
-  .poem-tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }
-  .video-shell {
-    margin: 10px 0; border-radius: 16px; overflow: hidden;
-    border: 1.5px solid #CBD5E1; background: #0F172A;
-  }
+  .video-shell { margin: 10px 0; border-radius: 16px; overflow: hidden; border: 1.5px solid #CBD5E1; background: #0F172A; }
   .video-meta {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     padding: 9px 13px; background: #1E293B; color: #F8FAFC; font-size: 12.5px;
   }
-  .video-meta a {
-    color: #99F6E4; font-weight: 800; text-decoration: none;
-    border: 1px solid rgba(153,246,228,.45); padding: 3px 10px; border-radius: 999px;
-  }
+  .video-meta a { color: #99F6E4; font-weight: 800; text-decoration: none; border: 1px solid rgba(153,246,228,.45); padding: 3px 10px; border-radius: 999px; }
   .video-ratio { position: relative; width: 100%; padding-top: 56.25%; background: #000; }
   .video-ratio iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .poem-text-card {
-    background: var(--paper); border: 1px solid #E5E7EB; border-radius: 12px; padding: 12px 15px;
-    margin-top: 10px; font-size: 15.5px; line-height: 1.9;
-  }
-  .err-char { color: #DC2626; font-weight: 900; text-decoration: underline wavy #FCA5A5; }
 
-  /* Interactive Method / Sentence Dissector (KP4 & KP6) */
-  .dissect-box {
-    background: var(--paper); border: 1.5px solid #93C5FD; border-radius: 16px; padding: 14px 16px; margin: 12px 0;
-  }
-  .dissect-sent { font-size: 16px; line-height: 1.95; color: #0F172A; margin: 8px 0 12px; }
-  .formula-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 9px; margin-top: 10px; }
-  .f-step {
-    background: #fff; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 10px 12px; font-size: 13.5px;
-    opacity: .42; transition: .2s;
-  }
-  .f-step.lit { opacity: 1; border-color: #1D4ED8; background: #EFF6FF; }
+  .hl-dyn { background: #FEE2E2; color: #B91C1C; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+  .hl-sta { background: #DBEAFE; color: #1D4ED8; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+  .formula-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 10px; }
+  .f-step { background: #EFF6FF; border: 1.5px solid #93C5FD; border-radius: 12px; padding: 10px 12px; font-size: 13px; }
   .f-step strong { display: block; color: #1E40AF; margin-bottom: 3px; }
-
-  .micro-quiz-box {
-    margin-top: 16px; background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: 16px; padding: 15px;
-  }
-  .mq-item { background: #fff; border: 1px solid #BBF7D0; border-radius: 14px; padding: 13px 15px; margin-bottom: 12px; }
-  .diag-box {
-    margin-top: 10px; padding: 10px 13px; border-radius: 12px;
-    background: #FFFBEB; border-left: 4px solid #F59E0B; font-size: 13.5px; color: #78350F;
-  }
-  .wrong-item {
-    background: #FEF2F2; border-left: 4px solid var(--red); border-radius: 10px;
-    padding: 10px 13px; margin-bottom: 8px; font-size: 13.5px;
-  }
 
   /* === MODALS & TOAST === */
   .modal-mask {
@@ -374,7 +276,6 @@
   .cfg-field { margin-bottom: 10px; }
   .cfg-field label { display: block; font-size: 12.5px; font-weight: 800; margin-bottom: 4px; color: #334155; }
   .cfg-field input { width: 100%; padding: 9px 11px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-size: 14px; }
-
   .toast {
     position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-16px);
     background: #0F172A; color: #fff; padding: 10px 18px; border-radius: 999px;
@@ -384,8 +285,7 @@
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media (max-width: 640px) {
-    .topbar h1 { font-size: 15.5px; }
-    .choice-grid { grid-template-columns: 1fr; }
+    .choice-grid, .formula-steps { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -393,10 +293,11 @@
 
 <div class="topbar">
   <div>
-    <h1>📖 第七单元《自然之趣》· 五上语文通关手账</h1>
-    <div class="sub">统编版五上 · 60秒热身 → 一屏一题换新卷 → 80+拿星 → 按错因分流秒补</div>
+    <h1>📖 第七单元《自然之趣》· 五上语文通关手账 v2.0</h1>
+    <div class="sub">直奔裸考（3题盲写听写 + 4题语基 + 3题动静微阅读）→ 错题进复活本跨卷复查</div>
   </div>
   <div class="topbar-right">
+    <button class="top-btn" id="wrongbook-btn" onclick="openWrongBookModal()">📕 错题本 (0)</button>
     <button class="star-pill" id="star-pill-btn" onclick="openHonorModal()">⭐ 0 颗星 · 词句萌新</button>
     <button class="top-btn" onclick="openParentModal()">⚙️ 家长区</button>
   </div>
@@ -407,84 +308,15 @@
 <div class="wrap">
   <div class="stage-nav">
     <button class="stage-tab active" id="tab-1" onclick="jumpStage(1)">
-      <span>① 考前热身回顾</span><small>60秒唤醒字词与动静</small>
+      <span>① 单元裸考小测</span><small>盲写听写 + 语基 + 微阅读（支持换新卷）</small>
     </button>
-    <button class="stage-tab" id="tab-2" onclick="jumpStage(2)">
-      <span>② 单元闯关小测</span><small>一屏一题 · 支持换新卷</small>
-    </button>
-    <button class="stage-tab locked" id="tab-3" onclick="jumpStage(3)">
-      <span>③ 按错因秒补通关</span><small>10秒卡/1分古诗/拆解公式</small>
+    <button class="stage-tab locked" id="tab-2" onclick="jumpStage(2)">
+      <span>② 成绩单即修补台</span><small>错哪补哪 · 自动记入错题复活本</small>
     </button>
   </div>
 
-  <!-- ================= STAGE 1: 60s WARMUP ================= -->
+  <!-- ================= STAGE 1: DIRECT EXAM ================= -->
   <section class="stage-panel active" id="stage-1">
-    <div class="card warmup-hero">
-      <h2 style="margin:0 0 6px;font-size:19px;">🌿 先花 1 分钟唤醒记忆：第七单元就抓「一诗一法八错字」！</h2>
-      <div style="font-size:14px;color:#475569;">点下面 3 张唤醒卡，快速过一遍本单元核心考点，再选卷子闯关拿星！</div>
-      <div class="why-grid">
-        <div class="why-item"><strong>📚 本单元 4 篇课文 + 园地七</strong>《古诗词三首》《四季之美》《鸟的天堂》《月迹》+ 日积月累《渔歌子》。</div>
-        <div class="why-item"><strong>🎯 核心语文要素</strong>初步体会课文中的<strong>静态描写</strong>与<strong>动态描写</strong>，学会用 3 步模板答赏析题。</div>
-        <div class="why-item"><strong>⚡ 错题不拖泥带水</strong>字词错看 10 秒红绿对比卡；古诗错看 1 分钟唯美动画；阅读错用原句高亮拆解！</div>
-      </div>
-    </div>
-
-    <div class="warmup-cards">
-      <!-- Card 1: 四季之美 -->
-      <div class="w-card" id="wcard-1">
-        <div class="w-head"><h3>① 《四季之美》时间速记</h3><span class="tag" id="wtag-1">点下面亮答案</span></div>
-        <div class="w-stage" id="wstage-1">
-          <div style="color:#64748B;text-align:center;">清少纳言笔下，春、夏、秋、冬最美的分别是哪个时刻？</div>
-        </div>
-        <button class="primary-btn" style="padding:10px;font-size:14px;" onclick="triggerWarmup(1)">✨ 点亮四季最美时刻</button>
-      </div>
-
-      <!-- Card 2: 动静描写 -->
-      <div class="w-card" id="wcard-2">
-        <div class="w-head"><h3>② 静态 vs 动态一键看懂</h3><span class="tag" id="wtag-2">点下面标高亮</span></div>
-        <div class="w-stage" id="wstage-2">
-          <div><b>傍晚大榕树：</b>那翠绿的颜色，明亮地照耀着我们的眼睛，似乎每一片绿叶上都有一个新的生命在颤动。</div>
-          <div><b>早晨群鸟飞：</b>到处都是鸟声，到处都是鸟影。大的，小的，花的，黑的，有的站在树枝上叫，有的飞起来，有的在扑翅膀。</div>
-        </div>
-        <button class="primary-btn" style="padding:10px;font-size:14px;" onclick="triggerWarmup(2)">🔍 高亮静态词 &amp; 动态词</button>
-      </div>
-
-      <!-- Card 3: 八大易错字 -->
-      <div class="w-card" id="wcard-3">
-        <div class="w-head"><h3>③ 四首诗词 8 大高频错字</h3><span class="tag" id="wtag-3">点下面查红灯</span></div>
-        <div class="w-stage" id="wstage-3">
-          <div style="color:#64748B;text-align:center;">《山居秋暝》《枫桥夜泊》《长相思》《渔歌子》里最容易写错的 8 个字是哪些？</div>
-        </div>
-        <button class="primary-btn" style="padding:10px;font-size:14px;" onclick="triggerWarmup(3)">🚨 亮出 8 大易错字红灯</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <strong style="font-size:16px;">🚀 热身完成！选择一套试卷开始闯关（80 分以上就能拿星星）：</strong>
-        <span style="font-size:12.5px;color:var(--muted);">每套 10 题（6 基础语基古诗 + 4 动静描写与微阅读），可随时换新卷</span>
-      </div>
-      <div class="tier-launch-grid">
-        <button class="tier-launch-btn basic" onclick="launchExam('basic')">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:16.5px;color:#15803D;">🌱 基础巩固卷（10 题）</strong>
-            <span class="tag ok" id="launch-badge-basic">80+分赢 1~3⭐</span>
-          </div>
-          <div style="font-size:13px;color:#475569;margin-top:5px;">聚焦字音、看拼音辨词（配田字格练笔）、古诗默写、课文基础与直白动静判断。</div>
-        </button>
-        <button class="tier-launch-btn standard" onclick="launchExam('standard')">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:16.5px;color:#0F766E;">🎯 校内标准卷（10 题）</strong>
-            <span class="tag brand" id="launch-badge-standard">80+分赢 2~4⭐</span>
-          </div>
-          <div style="font-size:13px;color:#475569;margin-top:5px;">覆盖多音字、形近字辨析、古诗赏析、动静结合作用与微阅读采分点实战！</div>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= STAGE 2: ONE-QUESTION EXAM ================= -->
-  <section class="stage-panel" id="stage-2">
     <div class="exam-topbar">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="tag brand" id="exam-tier-pill">🌱 基础巩固卷 · 第 1 套</span>
@@ -493,16 +325,21 @@
       <div class="q-dots" id="q-dots"></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button class="refresh-btn" onclick="confirmRefreshPaper()">🔄 换一套新卷</button>
-        <button class="ghost-btn" style="padding:7px 11px;font-size:12.5px;" onclick="switchTierFromExam()">切换难度</button>
+        <button class="ghost-btn" onclick="switchTierFromExam()" id="tier-switch-btn">切到校内标准卷</button>
       </div>
     </div>
     <div id="focus-q-wrap"></div>
   </section>
 
-  <!-- ================= STAGE 3: DIFFERENTIATED MICRO-LOOP ================= -->
-  <section class="stage-panel" id="stage-3">
-    <div id="stage3-content"></div>
+  <!-- ================= STAGE 2: DIRECT REPAIR STAGE ================= -->
+  <section class="stage-panel" id="stage-2">
+    <div id="stage2-content"></div>
   </section>
+</div>
+
+<!-- ================= WRONG BOOK MODAL ================= -->
+<div class="modal-mask" id="wrongbook-modal" onclick="if(event.target===this)closeWrongBookModal()">
+  <div class="modal-card" id="wrongbook-modal-body"></div>
 </div>
 
 <!-- ================= HONOR BOOK MODAL ================= -->
@@ -513,13 +350,13 @@
 <!-- ================= PARENT MODAL ================= -->
 <div class="modal-mask" id="parent-modal" onclick="if(event.target===this)closeParentModal()">
   <div class="modal-card">
-    <h3 style="margin:0 0 6px;">⚙️ 家长区（五上语文第七单元 Demo v1.0）</h3>
+    <h3 style="margin:0 0 6px;">⚙️ 家长区（五上语文第七单元 v2.0）</h3>
     <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">
-      可选配置 DeepSeek 视觉 Key，用于<strong>田字格手写查错别字</strong>（Key 仅存于本机浏览器，绝不上传第三方）。不填 Key 也能完整做完选择、判断、微阅读和拿星闭环。
+      可选配置 DeepSeek 视觉 Key（同域名下自动复用数学 Demo 已填的 Key），用于批改田字格<strong>纯盲写听写</strong>。不填 Key 也可点「👁️ 亮出标准字核对」自查判分。
     </p>
     <div class="cfg-field">
-      <label>DeepSeek API Key（可选，复用数学同一个 Key）</label>
-      <input type="password" id="cfg-key" placeholder="输入 DeepSeek 密钥（仅存本地）">
+      <label>DeepSeek API Key（可选，仅存本机浏览器）</label>
+      <input type="password" id="cfg-key" placeholder="输入 DeepSeek 密钥">
     </div>
     <div class="cfg-field">
       <label>API Base URL</label>
@@ -536,8 +373,8 @@
     </div>
     <hr style="border:0;border-top:1px solid #E2E8F0;margin:16px 0;">
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="ghost-btn" onclick="closeParentModal();fillDemoErrors();">⚡ 家长试玩：模拟 80 分拿星（含 2 个错点）</button>
-      <button class="ghost-btn" style="color:#DC2626;border-color:#FCA5A5;" onclick="resetStarsAndHistory()">🗑️ 重置星星与记录</button>
+      <button class="ghost-btn" onclick="closeParentModal();fillDemoErrors();">⚡ 家长试玩：模拟 80 分拿星（含盲写错字+古诗错题）</button>
+      <button class="ghost-btn" style="color:#DC2626;border-color:#FCA5A5;" onclick="resetAllData()">🗑️ 清空星星与错题本</button>
     </div>
     <div style="text-align:right;margin-top:14px;">
       <button class="ghost-btn" onclick="closeParentModal()">关闭</button>
@@ -547,128 +384,27 @@
 
 <script>
 // =========================================================================
-// 1. VERIFIED KP DEFINITIONS (DIFFERENTIATED BY REAL ERROR CAUSE!)
+// 1. VERIFIED POOLS + POEM VIDEOS + REPAIR GUIDES
 // =========================================================================
-const KP_META = {
-  KP1: {
-    id: 'KP1',
-    short: '字音多音',
-    name: '易错读音与多音字',
-    mode: 'card', // 10s contrast card, NO bloat video
-    modeLabel: '⚡ 10秒红绿对比卡（无需看视频）',
-    mnemonic: '口诀：停船靠岸读 bó（夜泊），湖水一片读 pō（湖泊）；敲打更鼓读 gēng（一更），更加厉害读 gèng！',
-    contrasts: [
-      { good: '枫桥夜泊 (bó)', bad: '夜泊 (pō)', tip: '泊：停船/漂泊读 bó；湖泊、血泊读 pō。' },
-      { good: '风一更 (gēng)', bad: '一更 (gèng)', tip: '更：古代夜间计时单位、更换读 gēng；更加读 gèng。' },
-      { good: '不可计数 (shǔ)', bad: '计数 (shù)', tip: '数：动词“数得清”读 shǔ；名词“数学、数字”读 shù。' },
-      { good: '凛冽 (lǐn liè)', bad: 'lǐng liè', tip: '凛是前鼻音 lǐn，别读成后鼻音！' },
-      { good: '悄没声儿 (qiǎo)', bad: 'qiāo', tip: '形容极静、无声读 qiǎo（悄然、悄悄）；单独轻声动作常口语读 qiāo。' },
-      { good: '聒碎 (guō) / 浣女 (huàn)', bad: 'tián / wán', tip: '聒=声音嘈杂读 guō；浣=洗衣服读 huàn；鳜鱼读 guì；箬笠读 ruò。' }
-    ]
+const POEM_VIDEOS = {
+  shanju: {
+    title: '《山居秋暝》', author: '[唐] 王维', duration: '1:28', bvid: 'BV1i9Wqz5EZe', cid: 33122420196,
+    tip: '以动衬静：「明月松间照」静，「清泉石上流」「竹喧」「莲动」动。易错字：暝(日)、喧(口)、浣(氵)。'
   },
-  KP2: {
-    id: 'KP2',
-    short: '字形手写',
-    name: '高频字词与易错字形',
-    mode: 'card-write', // 10s contrast card + Tianzige handwriting pad
-    modeLabel: '✍️ 10秒字理对比 + 田字格手写纠错',
-    mnemonic: '口诀：没“时间”看是日字旁「暇」；玉上小点是王字旁「瑕」；太阳出来是「黎明」，下面水字底不是小！',
-    practiceWords: ['应接不暇', '心旷神怡', '黎明红晕', '不可计数', '漆黑闲逸'],
-    contrasts: [
-      { good: '应接不暇 (日字旁)', bad: '应接不瑕', tip: '暇=空闲时间（和太阳/时间有关）；瑕=玉上的斑点（白璧微瑕）。' },
-      { good: '心旷神怡 (竖心旁)', bad: '心广神怡', tip: '怡=愉快（心情好→竖心旁）；旷=开阔（日字旁）。' },
-      { good: '黎明 (水字底)', bad: '藜明', tip: '“黎”下方是「氺」（竖钩+四点），不要多加草字头！' },
-      { good: '夜幕降临 (巾字底)', bad: '夜暮降临', tip: '夜幕=像黑色大幕布一样垂下（巾字底）；日暮才是日字底。' },
-      { good: '红晕 (日字头)', bad: '红运', tip: '红晕(yùn)=光影周围模糊的红圈，日字头+军。' },
-      { good: '陆续 (绞丝旁)', bad: '陆读', tip: '续=连续不断（绞丝旁+卖），千万别写成“读”！' }
-    ]
+  fengqiao: {
+    title: '《枫桥夜泊》', author: '[唐] 张继', duration: '1:11', bvid: 'BV1qQWqz1EBL', cid: 33122422425,
+    tip: '诗眼「愁」字，夜半钟声反衬夜的寂静与羁旅孤愁。易错字：泊(bó)、啼、霜、愁。'
   },
-  KP3: {
-    id: 'KP3',
-    short: '四首诗词',
-    name: '四首古诗词意境与默写',
-    mode: 'video', // Verified 1-min aesthetic animations from 墨语动画!
-    modeLabel: '🎬 1分钟诗意动画建画面（4首任切）',
-    mnemonic: '口诀：先看 1 分钟动画把画面记在脑子里，再盯紧红字易错偏旁，默写稳拿满分！',
-    poems: [
-      {
-        key: 'shanju', title: '《山居秋暝》', author: '[唐] 王维', duration: '1:28',
-        bvid: 'BV1i9Wqz5EZe', cid: 33122420196, up: '墨语动画',
-        lines: '空山新雨后，天气晚来秋。明月松间照，清泉石上流。竹<span class="err-char">喧</span>归<span class="err-char">浣</span>女，莲动下渔舟。随意春芳<span class="err-char">歇</span>，王孙自可留。',
-        focus: '以动衬静：「明月松间照」静，「清泉石上流」「竹喧」「莲动」动，反衬秋夜山林清幽！易错字：暝（日字旁=傍晚）、喧（口字旁）、浣（三点水=洗衣）。'
-      },
-      {
-        key: 'fengqiao', title: '《枫桥夜泊》', author: '[唐] 张继', duration: '1:11',
-        bvid: 'BV1qQWqz1EBL', cid: 33122422425, up: '墨语动画',
-        lines: '月落乌<span class="err-char">啼</span><span class="err-char">霜</span>满天，江枫渔火对<span class="err-char">愁</span>眠。姑苏城外寒山寺，夜半钟声到客船。',
-        focus: '诗眼一个「愁」字：前两句写秋夜凄清孤寂（视觉+听觉），后两句以夜半钟声反衬夜的寂静与游子羁旅孤愁。易错字：泊(bó)、啼、霜、愁。'
-      },
-      {
-        key: 'changxiangsi', title: '《长相思》', author: '[清] 纳兰性德', duration: '1:25',
-        bvid: 'BV1qQWqz1E53', cid: 33122487482, up: '墨语动画',
-        lines: '山一程，水一程，身向<span class="err-char">榆</span>关那<span class="err-char">畔</span>行，夜深千帐灯。风一更，雪一更，<span class="err-char">聒</span>碎乡心梦不成，故园无此声。',
-        focus: '身在塞外征途（山一程水一程、风雪交加），心系故园温暖（「故园无此声」=家乡没有这嘈杂刺骨的风雪声）。易错字：榆、畔（田字旁）、聒（耳字旁）。'
-      },
-      {
-        key: 'yugezi', title: '《渔歌子》', author: '[唐] 张志和', duration: '1:05',
-        bvid: 'BV1qQWqz1E6z', cid: 33122550852, up: '墨语动画',
-        lines: '西塞山前白<span class="err-char">鹭</span>飞，桃花流水<span class="err-char">鳜</span>鱼肥。青<span class="err-char">箬笠</span>，绿<span class="err-char">蓑</span>衣，斜风细雨不须归。',
-        focus: '语文园地七日积月累！色彩明丽（白鹭、桃花、青箬笠、绿蓑衣），表达渔翁沉醉春景、悠闲自在、流连忘返之情。易错字：鹭、鳜、箬笠、蓑。'
-      }
-    ]
+  changxiangsi: {
+    title: '《长相思》', author: '[清] 纳兰性德', duration: '1:25', bvid: 'BV1qQWqz1E53', cid: 33122487482,
+    tip: '「故园无此声」指家乡没有塞外嘈杂刺骨的风雪声。易错字：榆(木)、畔(田)、聒(耳)。'
   },
-  KP4: {
-    id: 'KP4',
-    short: '动静描写',
-    name: '静态描写 vs 动态描写',
-    mode: 'method', // Interactive sentence dissector + 3-step formula
-    modeLabel: '🔍 交互式原句拆解 + 3步判断法',
-    mnemonic: '口诀：找动词和变化词→动态（飞、起、落、渐渐、扑）；写颜色形状数量位置→静态（大、绿、无数、静静地）。',
-    exampleTitle: '《鸟的天堂》典型句拆解',
-    rawHtml: '榕树正值茂盛的时期，好像在把它的全部生命力展示给我们看。那么多的绿叶，一簇堆在另一簇上面，不留一点儿缝隙。第二天早晨，到处都是鸟声，到处都是鸟影，有的站在树枝上叫，有的飞起来，有的在扑翅膀。',
-    litHtml: '榕树正值<span class="hl-sta">茂盛的时期</span>，好像在把它的全部生命力展示给我们看。<span class="hl-sta">那么多的绿叶，一簇堆在另一簇上面，不留一点儿缝隙</span>（静态：写数量与形态）。第二天早晨，到处都是鸟声，到处都是鸟影，有的<span class="hl-dyn">站在树枝上叫</span>，有的<span class="hl-dyn">飞起来</span>，有的在<span class="hl-dyn">扑翅膀</span>（动态：抓动作写活生机）。',
-    steps: [
-      { title: '① 定性（踩第 1 分）', desc: '先点明：这句话运用了【静态描写 / 动态描写 / 动静结合】的手法。' },
-      { title: '② 画面特点（踩第 2 分）', desc: '静态常答“形态茂盛 / 宁静优美”；动态常答“充满生机 / 热闹欢快 / 画面感强”。' },
-      { title: '③ 作者情感（踩第 3 分）', desc: '落回情感：表达了作者对大自然美景的【喜爱与赞美】之情（或思乡之情）。' }
-    ]
-  },
-  KP5: {
-    id: 'KP5',
-    short: '课文精读',
-    name: '课文内容与关键句辨析',
-    mode: 'card',
-    modeLabel: '⚡ 10秒课文核心速查卡（无需看视频）',
-    mnemonic: '口诀：四季之美按时间（春黎明/夏夜晚/秋黄昏/冬早晨）；鸟的天堂走两趟（傍晚静树/早晨动鸟）；引号特指大榕树！',
-    contrasts: [
-      { good: '《四季之美》清少纳言', bad: '春早晨/冬黄昏', tip: '顺序记牢：春-黎明、夏-夜晚、秋-黄昏、冬-早晨，全篇突出动态变化之美。' },
-      { good: '第一次经过《鸟的天堂》：傍晚', bad: '第一次看到很多鸟', tip: '傍晚光线暗、鸟已归巢休息，作者只看到了枝繁叶茂的大榕树（静态）。' },
-      { good: '第二次经过《鸟的天堂》：早晨', bad: '早晨没看到鸟', tip: '早晨阳光明媚，拍掌后群鸟纷飞、应接不暇（动态），还特写了画眉鸟。' },
-      { good: '前“鸟的天堂”带引号=大榕树', bad: '两个意思一样', tip: '“那‘鸟的天堂’的确是鸟的天堂啊！”前一个特指大榕树，后一个指鸟儿幸福生活的乐园。' },
-      { good: '《月迹》贾平凹：寻月顺序', bad: '先河边后屋里', tip: '顺序：中堂（穿衣镜里）→ 院中（葡萄叶/桂树/酒杯）→ 河边沙滩（眼里），体现童心与对美的追求。' }
-    ]
-  },
-  KP6: {
-    id: 'KP6',
-    short: '微阅读实战',
-    name: '微阅读与答题采分点',
-    mode: 'method',
-    modeLabel: '🔍 阅卷采分点 3 步拆解卡',
-    mnemonic: '口诀：阅读赏析别只写“很美”！按「手法 + 抓关键词写特点 + 表达情感」三件套答，阅卷老师稳给满分！',
-    exampleTitle: '《四季之美》秋夜动态句采分拆解',
-    rawHtml: '夕阳斜照西山时，动人的是点点归鸦急急匆匆地朝窠里飞去。成群结队的大雁，在高空中比翼而飞，更是叫人感动。',
-    litHtml: '夕阳斜照西山时，动人的是<span class="hl-dyn">点点归鸦急急匆匆地朝窠里飞去</span>。<span class="hl-dyn">成群结队的大雁，在高空中比翼而飞</span>，更是叫人<span class="hl-sta">感动</span>。',
-    steps: [
-      { title: '① 抓关键词看手法', desc: '抓住「急急匆匆地飞去」「比翼而飞」，立刻判断这是【动态描写】。' },
-      { title: '② 翻译成画面特点', desc: '原本清冷的秋日黄昏，因为归鸦和大雁飞过，瞬间变得【充满生机与温情】。' },
-      { title: '③ 紧扣文末情感词', desc: '句子里自带提示词「动人」「感动」，说明作者对秋天黄昏充满【喜爱与赞美】。' }
-    ]
+  yugezi: {
+    title: '《渔歌子》', author: '[唐] 张志和', duration: '1:05', bvid: 'BV1qQWqz1E6z', cid: 33122550852,
+    tip: '「不须归」写渔翁沉醉春景、悠然自得。易错字：鹭(鸟)、鳜(鱼)、箬(竹)、蓑(艹)。'
   }
 };
 
-// =========================================================================
-// 2. DYNAMIC QUESTION POOLS (VERIFIED UNIT 7 CONTENT, MULTI-SET REFRESH)
-// =========================================================================
 function shuffleArr(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -679,10 +415,7 @@ function shuffleArr(arr) {
 }
 
 function makeShuffledChoices(correctText, wrongTexts) {
-  const list = shuffleArr([
-    { text: correctText, ok: true },
-    ...wrongTexts.slice(0, 3).map(t => ({ text: t, ok: false }))
-  ]);
+  const list = shuffleArr([{ text: correctText, ok: true }, ...wrongTexts.slice(0, 3).map(t => ({ text: t, ok: false }))]);
   const keys = ['A', 'B', 'C', 'D'];
   let ans = 'A';
   const options = list.map((item, idx) => {
@@ -692,269 +425,101 @@ function makeShuffledChoices(correctText, wrongTexts) {
   return { options, answer: ans };
 }
 
-function pickAvoid(pool, avoidIdx) {
-  if (pool.length <= 1) return { item: pool[0], idx: 0 };
-  const idxs = pool.map((_, i) => i).filter(i => i !== avoidIdx);
-  const idx = idxs[Math.floor(Math.random() * idxs.length)];
-  return { item: pool[idx], idx };
+function pickAvoid(pool, avoidKey) {
+  const avail = pool.filter(it => it.key !== avoidKey);
+  const src = avail.length > 0 ? avail : pool;
+  return src[Math.floor(Math.random() * src.length)];
 }
 
-const POOLS = {
-  // KP1: 读音与多音字
+// 1) 纯盲写题库（无选项，真听写/真默写！）
+const DICTATE_WORDS = [
+  { key: 'dw_xia', kp: 'KP2', pinyin: 'yìng jiē bù xiá', speak: '应接不暇，鸟儿太多，眼睛应接不暇', hint: '形容景物繁多，来不及看（《鸟的天堂》）', target: '应接不暇', mnemonic: '没“时间”看是日字旁「暇」；玉上斑点才是王字旁「瑕」！' },
+  { key: 'dw_yi', kp: 'KP2', pinyin: 'xīn kuàng shén yí', speak: '心旷神怡，令人心旷神怡的早晨', hint: '心情开阔，精神愉快（《四季之美》）', target: '心旷神怡', mnemonic: '「旷」=日字旁表开阔；「怡」=竖心旁表心情好！' },
+  { key: 'dw_mu', kp: 'KP2', pinyin: 'yè mù jiàng lín', speak: '夜幕降临，夜幕降临了', hint: '夜晚像大幕一样垂下来', target: '夜幕降临', mnemonic: '「幕」=巾字底（大布幕）；日暮才是日字底！' },
+  { key: 'dw_li', kp: 'KP2', pinyin: 'lí míng hóng yùn', speak: '黎明红晕，黎明的天空泛着红晕', hint: '天刚亮时淡淡的红光（《四季之美》）', target: '黎明红晕', mnemonic: '「黎」下面是水字底，千万别加草字头；「晕」是日字头！' },
+  { key: 'dw_shu', kp: 'KP2', pinyin: 'bù kě jì shǔ', speak: '不可计数，枝干的数目不可计数', hint: '多得数不清（《鸟的天堂》）', target: '不可计数', mnemonic: '「计」是言字旁加十（计算），不是记录的记！' },
+  { key: 'dw_xian', kp: 'KP2', pinyin: 'qī hēi xián yì', speak: '漆黑闲逸，漆黑的夜晚与闲逸的心情', hint: '又黑又静、悠闲安逸（《四季之美》）', target: '漆黑闲逸', mnemonic: '「漆」三点水；「逸」里面是兔（加一点），别漏了点！' }
+];
+
+const POEM_BLIND = [
+  { key: 'pb_shanju', kp: 'KP3', poemKey: 'shanju', prompt: '默写《山居秋暝》名句（共 5 字填空）：', speak: '竹喧归浣女，莲动下渔舟', hint: '提示：洗衣姑娘归来，渔船顺流而下', target: '竹喧归浣女', lineFull: '竹喧归浣女，莲动下渔舟。', mnemonic: '「喧」是口字旁（喧笑），「浣」是三点水（洗衣）！' },
+  { key: 'pb_fengqiao', kp: 'KP3', poemKey: 'fengqiao', prompt: '默写《枫桥夜泊》名句（共 5 字）：', speak: '月落乌啼霜满天', hint: '提示：月亮落下，乌鸦啼叫，寒霜满天', target: '月落乌啼霜', lineFull: '月落乌啼霜满天，江枫渔火对愁眠。', mnemonic: '「啼」口字旁（鸟叫），「霜」雨字头！' },
+  { key: 'pb_changxiangsi', kp: 'KP3', poemKey: 'changxiangsi', prompt: '默写《长相思》名句（共 4 字）：', speak: '聒碎乡心梦不成', hint: '提示：风雪声吵醒了思乡的梦', target: '聒碎乡心', lineFull: '风一更，雪一更，聒碎乡心梦不成。', mnemonic: '「聒」左耳右舌，指声音嘈杂吵耳朵！' },
+  { key: 'pb_yugezi', kp: 'KP3', poemKey: 'yugezi', prompt: '默写《渔歌子》名句（共 5 字）：', speak: '青箬笠，绿蓑衣', hint: '提示：青色竹斗笠，绿色草雨衣', target: '青箬笠绿蓑', lineFull: '青箬笠，绿蓑衣，斜风细雨不须归。', mnemonic: '「箬笠」竹子编的→竹字头；「蓑衣」草编的→草字头！' }
+];
+
+// 2) 高频语基坑点题库
+const OBJ_POOLS = {
   bPron: [
-    { stem: '下列加点字读音完全正确的一项是（ ）。', ok: '凛冽（lǐn liè）　红晕（yùn）', bad: ['凛冽（lǐng liè）　红晕（yūn）', '漆黑（xī）　闲逸（yì）', '聒碎（tián）　浣女（wán）'], exp: '「凛」是前鼻音 lǐn，「红晕」读 yùn；「漆」读 qī；「聒」读 guō，「浣」读 huàn。' },
-    { stem: '《枫桥夜泊》和《渔歌子》中，加点字读音全对的是（ ）。', ok: '夜泊（bó）　鳜鱼（guì）　箬笠（ruò）', bad: ['夜泊（pō）　鳜鱼（jué）　箬笠（ruò）', '夜泊（bó）　鳜鱼（guì）　箬笠（nì）', '夜泊（pō）　鳜鱼（guì）　蓑衣（suō）'], exp: '停船靠岸读 bó；鳜鱼读 guì；青箬笠读 ruò lì；绿蓑衣读 suō。' },
-    { stem: '《长相思》中“风一更，雪一更，聒碎乡心梦不成”里，“更”和“聒”的读音是（ ）。', ok: 'gēng　guō', bad: ['gèng　guō', 'gēng　tián', 'gèng　shé'], exp: '古代夜间计时单位“一更”读 gēng；「聒」指声音嘈杂，读 guō。' },
-    { stem: '“枝干的数目不可计数”中，“数”的正确读音是（ ）。', ok: 'shǔ（表示数得清）', bad: ['shù（表示数字）', 'shuò（表示屡次）', 'sǔ（平舌音）'], exp: '不可计数=多得数不过来，这里是动词“计算、查点数目”，读 shǔ！' }
+    { key: 'bp1', kp: 'KP1', stem: '下列加点字读音完全正确的一项是（ ）。', ok: '凛冽（lǐn liè）　红晕（yùn）', bad: ['凛冽（lǐng liè）　红晕（yūn）', '漆黑（xī）　闲逸（yì）', '聒碎（tián）　浣女（wán）'], exp: '「凛」前鼻音 lǐn，「红晕」读 yùn，「聒」读 guō，「浣」读 huàn。' },
+    { key: 'bp2', kp: 'KP1', stem: '《枫桥夜泊》和《渔歌子》中，加点字读音全对的是（ ）。', ok: '夜泊（bó）　鳜鱼（guì）　箬笠（ruò）', bad: ['夜泊（pō）　鳜鱼（jué）　箬笠（ruò）', '夜泊（bó）　鳜鱼（guì）　箬笠（nì）', '夜泊（pō）　鳜鱼（guì）　蓑衣（suō）'], exp: '停船靠岸读 bó；鳜鱼读 guì；箬笠读 ruò lì。' },
+    { key: 'bp3', kp: 'KP1', stem: '“风一更，雪一更，聒碎乡心梦不成”中，“更”和“聒”的读音是（ ）。', ok: 'gēng　guō', bad: ['gèng　guō', 'gēng　tián', 'gèng　shé'], exp: '夜间计时单位“一更”读 gēng；「聒」读 guō。' }
   ],
   sPron: [
-    { stem: '下列多音字在词语中读音完全相同的一组是（ ）。', ok: '停泊　枫桥夜泊　淡泊', bad: ['湖泊　停泊　血泊', '一更　更加　更改', '不可计数　数学　数不胜数'], exp: '停泊/夜泊/淡泊都读 bó；湖泊/血泊读 pō；更加读 gèng；数学读 shù。' },
-    { stem: '下面每组词语中，加点字读音完全没有错误的一项是（ ）。', ok: '悄没声儿（qiǎo）　硕果累累（léi）　情不自禁（jīn）', bad: ['悄没声儿（qiāo）　累赘（lěi）　禁止（jìn）', '红晕（yūn）　船桨（jiǎng）　画眉（méi）', '嫉妒（jì）　瓷盆（cí）　树梢（shāo）'], exp: '悄没声儿读 qiǎo，硕果累累读 léi，情不自禁读 jīn；「嫉」读 jí（二声），「红晕」读 yùn。' },
-    { stem: '下列句子中，“累”的读音与其他三项不同的是（ ）。', ok: '秋天到了，果园里硕果累累。', bad: ['平时要注意日积月累好词好句。', '这篇文章的字数累计超过两千字。', '长期积累让她的写作进步飞快。'], exp: '硕果累累读 léi（连续成串）；日积月累、累计、积累都读 lěi！' },
-    { stem: '下列诗词中的加点字读音全部正确的一项是（ ）。', ok: '山居秋暝（míng）　归浣女（huàn）　绿蓑衣（suō）', bad: ['山居秋暝（mǐn）　归浣女（wán）　绿蓑衣（suō）', '榆关那畔（bàn）　聒碎（guō）　白鹭（lù）', '停泊（pō）　鳜鱼（guì）　箬笠（ruò）'], exp: '暝读 míng，浣读 huàn，蓑读 suō；「畔」读 pàn（不是 bàn）。' }
+    { key: 'sp1', kp: 'KP1', stem: '下列多音字在词语中读音完全相同的一组是（ ）。', ok: '停泊　枫桥夜泊　淡泊', bad: ['湖泊　停泊　血泊', '一更　更加　更改', '不可计数　数学　数不胜数'], exp: '停泊/夜泊/淡泊都读 bó；湖泊/血泊读 pō；更加读 gèng；数学读 shù。' },
+    { key: 'sp2', kp: 'KP1', stem: '下列句子中，“累”的读音与其他三项不同的是（ ）。', ok: '秋天到了，果园里硕果累累。', bad: ['平时要注意日积月累好词好句。', '这篇文章的字数累计超过两千字。', '长期积累让她的写作进步飞快。'], exp: '硕果累累读 léi；日积月累、累计、积累都读 lěi。' },
+    { key: 'sp3', kp: 'KP1', stem: '下面加点字读音全部正确的一项是（ ）。', ok: '悄没声儿（qiǎo）　不可计数（shǔ）　嫉妒（jí）', bad: ['悄没声儿（qiāo）　不可计数（shù）　嫉妒（jì）', '悄没声儿（qiǎo）　红晕（yūn）　树梢（shāo）', '嫉妒（jí）　船桨（jiǎng）　榆关那畔（bàn）'], exp: '悄没声儿读 qiǎo，不可计数读 shǔ，嫉妒读 jí（二声），畔读 pàn。' }
   ],
-
-  // KP2: 错别字与看拼音写词
-  bWord: [
-    { stem: '下列词语书写完全正确、没有错别字的一项是（ ）。', ok: '心旷神怡　应接不暇　夜幕降临', bad: ['心广神怡　应接不瑕　夜暮降临', '心旷神怡　应接不瑕　夜幕降临', '心旷神移　应接不暇　夜暮降临'], exp: '心旷神怡（竖心旁）、应接不暇（日字旁=没时间）、夜幕降临（巾字底=大幕）。' },
-    { stem: '选出书写全部正确的一组词语（ ）。', ok: '黎明　红晕　陆续　漆黑', bad: ['藜明　红运　陆续　漆黑', '黎明　红晕　陆读　膝黑', '黎明　红晕　陆续　膝黑'], exp: '「黎」下面是水字底不加草字头；「红晕」是日字头；「陆续」绞丝旁；「漆黑」三点水！' },
-    { stem: '下面句子中，括号里应该填哪个词？（ ）\n“鸟儿们飞来飞去，眼睛真是（　　），看清楚了这只，又错过了那只。”', ok: '应接不暇', bad: ['应接不瑕', '美中不足', '不可计数'], exp: '眼睛忙着看、没有空闲时间看过来→「应接不暇」（日字旁表时间）。' },
-    { stem: '选出《四季之美》中书写完全正确的一组词语（ ）。', ok: '凛冽　闲逸　未免　萤火虫', bad: ['凛烈　闲逸　末免　莹火虫', '凛冽　闲兔　未免　萤火虫', '冷冽　闲逸　末免　萤火虫'], exp: '凛冽（两点水，形容刺骨寒冷）、闲逸（走之底+兔）、未免（上短下长）、萤火虫（虫字底）。' }
+  poemUnderstand: [
+    { key: 'pu1', kp: 'KP3', poemKey: 'changxiangsi', stem: '《长相思》“风一更，雪一更，聒碎乡心梦不成，故园无此声”中，“此声”指的是（ ）。', ok: '塞外军营里嘈杂刺骨的风雪声', bad: ['故乡亲人欢聚的笑声', '寺庙半夜传来的钟声', '竹林里洗衣姑娘的欢笑声'], exp: '塞外风雪交加，“故园无此声”写家乡温暖安宁没有这种风雪声，更衬托思乡情切。' },
+    { key: 'pu2', kp: 'KP3', poemKey: 'shanju', stem: '《山居秋暝》“竹喧归浣女，莲动下渔舟”运用的核心手法是（ ）。', ok: '以动衬静，反衬秋夜山林的清幽宁静', bad: ['纯静态描写，写竹林一动不动', '夸张手法，写渔船飞上天空', '反语讽刺，批评村民太吵闹'], exp: '用人声和船动反衬空山秋夜的幽静，这是王维「诗中有画、以动衬静」的典范。' },
+    { key: 'pu3', kp: 'KP3', poemKey: 'fengqiao', stem: '《枫桥夜泊》中直接点出诗人当时心境的“诗眼”是哪个字？（ ）', ok: '愁（江枫渔火对愁眠）', bad: ['眠（对愁眠）', '寒（寒山寺）', '半（夜半钟声）'], exp: '全诗紧扣一个「愁」字，烘托出游子秋夜孤寂难眠的羁旅之愁。' },
+    { key: 'pu4', kp: 'KP3', poemKey: 'yugezi', stem: '《渔歌子》“斜风细雨不须归”中，“不须归”表现了渔翁怎样的心境？（ ）', ok: '沉醉江南春景，悠然自得、流连忘返', bad: ['被大雨困住回不去家', '没钓到鱼不敢回家', '迷路找不到回家的方向'], exp: '「不须归」=不需要回家，表现渔翁热爱自然、闲适自在的隐逸情趣。' }
   ],
-  // Q3: 看拼音写词语 + 田字格练笔（同时提供选项确保无 Key 也可 100% 判分）
-  pinyinWrite: [
-    { pinyin: 'yìng jiē bù xiá', hint: '形容景物繁多，眼睛来不及观赏', ok: '应接不暇', bad: ['应接不瑕', '应接不假', '映接不暇'], exp: '「暇」是日字旁，表示时间空闲；眼睛看不过来就是“应接不暇”。' },
-    { pinyin: 'xīn kuàng shén yí', hint: '心情开阔，精神愉快', ok: '心旷神怡', bad: ['心广神怡', '心旷神移', '心矿神怡'], exp: '「旷」是日字旁表开阔，「怡」是竖心旁表心情愉快。' },
-    { pinyin: 'yè mù jiàng lín', hint: '夜晚像大幕一样垂落下来', ok: '夜幕降临', bad: ['夜暮降临', '夜幕降林', '夜慕降临'], exp: '「幕」是巾字底（像布幕一样遮盖天空），不是日字底的“暮”！' },
-    { pinyin: 'bù kě jì shǔ', hint: '多得数不清（《鸟的天堂》）', ok: '不可计数', bad: ['不可记数', '不可即数', '不刻计数'], exp: '「计」是计算的计（言字旁+十），不是记录的记！' },
-    { pinyin: 'lí míng hóng yùn', hint: '《四季之美》春天最美时刻的词', ok: '黎明红晕', bad: ['藜明红晕', '黎明红运', '梨明红晕'], exp: '「黎明」没有草字头，「红晕(yùn)」是光圈的晕（日字头）。' }
-  ],
-
-  // KP3: 古诗词理解与默写
-  poemMeaning: [
-    { stem: '《山居秋暝》“竹喧归浣女，莲动下渔舟”中，“浣女”指的是（ ）。', ok: '洗衣服的姑娘', bad: ['采莲的姑娘', '划船的渔民', '砍竹子的农夫'], exp: '「浣」是三点水，本义就是洗衣服；“竹喧归浣女”=竹林喧笑，是洗衣姑娘们归来。' },
-    { stem: '《长相思》中“风一更，雪一更，聒碎乡心梦不成”的“聒”意思是（ ）。', ok: '声音嘈杂，这里指风雪声让人心烦难眠', bad: ['刮起微风，令人凉爽', '轻轻敲打军营的大门', '说话温柔动听'], exp: '「聒」是耳字旁，指声音嘈杂吵闹；整夜风雪呼啸，吵碎了词人的思乡梦！' },
-    { stem: '《枫桥夜泊》中，直接点出诗人当时心情的“诗眼”是哪个字？（ ）', ok: '愁（江枫渔火对愁眠）', bad: ['眠（对愁眠）', '寒（寒山寺）', '落（月落乌啼）'], exp: '全诗紧扣一个「愁」字，用月落、乌啼、霜满天、江枫、渔火和夜半钟声烘托游子孤愁。' },
-    { stem: '《渔歌子》“青箬笠，绿蓑衣，斜风细雨不须归”中，“不须归”表现了渔翁怎样的心境？（ ）', ok: '沉醉在江南春景中，悠闲自在、不愿回家', bad: ['因为下大雨被困在江面上回不去', '因为一条鱼都没钓到不敢回家', '迷失了方向找不到回家的路'], exp: '「不须归」=不需要回去，表现渔翁热爱大自然、悠然自得、流连忘返的闲适情趣。' }
-  ],
-  poemDictate: [
-    { stem: '选出默写完全正确、没有错别字的一组诗句（ ）。', ok: '山一程，水一程，身向榆关那畔行，夜深千帐灯。', bad: ['山一程，水一程，身向愉关那伴行，夜深千帐灯。', '山一成，水一成，身向榆关那畔行，夜深千张灯。', '山一程，水一程，身向榆关那叛行，夜深千帐灯。'], exp: '「榆」是木字旁（榆关=山海关）；「畔」是田字旁（那边）；「千帐灯」是巾字旁（营帐）。' },
-    { stem: '补全《渔歌子》名句，字形完全正确的一项是（ ）。\n“西塞山前白___飞，桃花流水___鱼肥。”', ok: '鹭　鳜', bad: ['露　桂', '鹭　桂', '路　鳜'], exp: '白鹭（鸟字底，水鸟）、鳜鱼（鱼字旁，淡水鱼），都是本单元高频默写易错字！' },
-    { stem: '补全《枫桥夜泊》，字形完全正确的一项是（ ）。\n“月落乌___ ___满天，江枫渔火对___眠。”', ok: '啼　霜　愁', bad: ['蹄　霜　愁', '啼　雪　秋', '提　霜　愁'], exp: '乌啼（口字旁，乌鸦啼叫）、霜满天（雨字头）、对愁眠（心字底）。' },
-    { stem: '选出《山居秋暝》默写完全正确的一项（ ）。', ok: '明月松间照，清泉石上流。竹喧归浣女，莲动下渔舟。', bad: ['明月松间照，清泉石上流。竹宣归浣女，连动下渔舟。', '明月松间照，青泉石上流。竹喧归院女，莲动下渔舟。', '明月松间照，清泉石上留。竹喧归浣女，莲动下渔舟。'], exp: '清泉石上「流」、竹「喧」（口字旁）、归「浣」女（三点水）、「莲」动（草字头）。' }
-  ],
-
-  // KP5: 课文细节判断 (TF)
   textTF: [
-    { stem: '《四季之美》是日本作家清少纳言写的，按春、夏、秋、冬的时间顺序，依次写了黎明、夜晚、黄昏、早晨的美景。', ans: 'T', exp: '完全正确！记住口诀：春黎明、夏夜晚、秋黄昏、冬早晨。' },
-    { stem: '巴金第一次傍晚经过“鸟的天堂”时，看到了成千上万只画眉鸟在树林里欢快地歌唱。', ans: 'F', exp: '错！第一次是傍晚，鸟已归巢，只看到了茂盛的大榕树（静态）；第二次早晨才看到群鸟欢腾！' },
-    { stem: '《山居秋暝》里“明月松间照”是静态描写，“清泉石上流”是动态描写，形成了动静结合的清幽画面。', ans: 'T', exp: '完全正确！一静一动、以动衬静，正是王维“诗中有画”的典范。' },
-    { stem: '《长相思》中“故园无此声”的“此声”指的是故乡热闹的鞭炮声。', ans: 'F', exp: '错！“此声”指塞外军营里刺骨嘈杂的风雪声，故乡温暖安宁没有这种风雪声，更衬托思乡之情。' },
-    { stem: '《月迹》一文中，孩子们寻月的足迹是：中堂（穿衣镜）→ 院中 → 河边沙滩。', ans: 'T', exp: '完全正确！从屋里追到院子再追到河边，充满童真童趣。' }
+    { key: 'tf1', kp: 'KP5', stem: '《四季之美》按春、夏、秋、冬的顺序，依次写了黎明、夜晚、黄昏、早晨的美景。', ans: 'T', exp: '正确！口诀：春黎明、夏夜晚、秋黄昏、冬早晨。' },
+    { key: 'tf2', kp: 'KP5', stem: '巴金第一次傍晚经过“鸟的天堂”时，看到了成千上万只画眉鸟在树林里歌唱。', ans: 'F', exp: '错！第一次傍晚鸟已归巢，只看到枝繁叶茂的大榕树（静态）；第二次早晨才看到群鸟欢腾（动态）。' },
+    { key: 'tf3', kp: 'KP5', stem: '《月迹》中，孩子们寻月的足迹是从中堂（穿衣镜）到院中，再到河边沙滩。', ans: 'T', exp: '正确！从屋里追到院子再追到河边，体现童真童趣。' }
   ],
-
-  // KP4: 动静描写判别
-  dynStatic: [
-    { stem: '判断下面句子的描写方法：（ ）\n“那么多的绿叶，一簇堆在另一簇上面，不留一点儿缝隙。”', ok: '静态描写（写出了榕树枝叶的繁茂与形态）', bad: ['动态描写（写出了树叶随风狂舞的动作）', '人物语言描写', '心理活动描写'], exp: '句子抓住“一簇堆在另一簇”“不留缝隙”刻画形态与数量，没有动作变化，属于典型的静态描写！' },
-    { stem: '判断下面句子的描写方法：（ ）\n“即使是蒙蒙细雨的夜晚，也有一只两只萤火虫，闪着朦胧的微光在飞行，这情景着实迷人。”', ok: '动态描写（抓住“闪着”“飞行”写活夏夜）', bad: ['静态描写（只写了雨夜的安静）', '人物外貌描写', '对比论证'], exp: '抓住动词「闪着」「飞行」，把安静的雨夜写出了灵动的生机，属于动态描写！' },
-    { stem: '判断下面诗句的描写手法：（ ）\n“明月松间照，清泉石上流。”', ok: '动静结合（月照松林为静，清泉流淌为动）', bad: ['纯静态描写', '纯动态描写', '夸张手法'], exp: '上句“明月松间照”是静景，下句“清泉石上流”是动景，动静结合、以动衬静！' },
-    { stem: '判断下面句子的描写方法：（ ）\n“大的，小的，花的，黑的，有的站在树枝上叫，有的飞起来，有的在扑翅膀。”', ok: '动态描写（连续动作写出群鸟欢腾的热闹）', bad: ['静态描写（只写了鸟的静止姿态）', '说明文列数字', '景物远近静止对比'], exp: '连续使用「叫」「飞起来」「扑翅膀」三个动词，把早晨群鸟热闹的动态画面写活了！' }
-  ],
-
-  // KP5: 课文重点句含义
   textKey: [
-    { stem: '“那‘鸟的天堂’的确是鸟的天堂啊！”这句话中，前后两个“鸟的天堂”含义分别是（ ）。', ok: '前一个带引号特指大榕树；后一个指鸟儿幸福生活的乐园', bad: ['两个意思完全相同，都是指大榕树', '前一个指鸟儿的乐园；后一个指作者的家乡', '前一个表示反语讽刺；后一个表示赞美'], exp: '必考高频题！加引号表示特定称谓（当地人对大榕树的称呼）；不加引号指真正适合鸟儿自由生活的乐园。' },
-    { stem: '《四季之美》中，冬天最美是早晨，下列哪一项最能体现“闲逸”的心情？（ ）', ok: '手捧暖和的火盆穿过走廊时，悠闲自在的心境', bad: ['大雪封路出门艰难的焦急', '狂风呼啸冻得发抖的痛苦', '忙着扫雪累得满头大汗'], exp: '落雪、白霜、熊熊炭火、手捧火盆穿过走廊，衬托出冬日早晨独特的「闲逸」与惬意。' },
-    { stem: '《长相思》上下阕结构分明，上阕主要写（ ），下阕主要写（ ）。', ok: '行军跋涉之苦（身在征途）　风雪交加之思（心系故园）', bad: ['春日郊游之乐　秋日丰收之喜', '江南水乡之美　渔翁垂钓之趣', '故乡亲人团聚　塞外风景如画'], exp: '上阕“山一程，水一程”写征途遥远艰辛；下阕“风一更，雪一更”写风雪难眠、思念故园。' },
-    { stem: '巴金在《鸟的天堂》中两次经过大榕树，为什么作者要把两次见闻对比着写？（ ）', ok: '一静一动形成鲜明对比，突出大榕树既是壮美生命，又是鸟儿的乐园', bad: ['因为作者第一次忘了带望远镜', '为了凑够文章字数', '说明大榕树晚上会消失'], exp: '傍晚写大榕树的静态之美，早晨写群鸟纷飞的动态之美，动静呼应，主题升华！' }
+    { key: 'tk1', kp: 'KP5', stem: '“那‘鸟的天堂’的确是鸟的天堂啊！”前后两个“鸟的天堂”含义分别是（ ）。', ok: '前一个带引号特指大榕树；后一个指鸟儿幸福生活的乐园', bad: ['两个意思完全相同，都指大榕树', '前一个指鸟的乐园；后一个指作者家乡', '前一个表讽刺；后一个表赞美'], exp: '加引号表示特定称谓（当地人对大榕树的称呼）；不加引号指真正适合鸟儿生活的乐园。' },
+    { key: 'tk2', kp: 'KP5', stem: '《鸟的天堂》为什么要把傍晚和早晨两次经过的所见对比着写？（ ）', ok: '一静一动形成鲜明对比，突出大榕树既是壮美生命，又是鸟儿的乐园', bad: ['因为作者第一次忘了带望远镜', '为了凑够文章字数', '说明大榕树晚上会消失'], exp: '傍晚静态美 + 早晨动态美，动静呼应，主题升华！' },
+    { key: 'tk3', kp: 'KP5', stem: '《四季之美》中，冬天最美是早晨，最能体现“闲逸”心情的是（ ）。', ok: '手捧暖和的火盆穿过走廊时，悠闲自在的心境', bad: ['大雪封路出门艰难的焦急', '狂风呼啸冻得发抖', '扫雪累得满头大汗'], exp: '落雪、白霜、熊熊炭火、手捧火盆穿过走廊，衬托冬晨独特的「闲逸」惬意。' }
   ],
 
-  // KP4: 动静描写作用赏析（3步采分公式）
-  dynEffect: [
-    { stem: '赏析《四季之美》“夕阳斜照西山时，动人的是点点归鸦急急匆匆地朝窠里飞去。”最踩中阅卷采分点的是（ ）。', ok: '运用动态描写，抓住“急急匆匆地飞去”，写出秋日黄昏的生机与温情，表达作者的喜爱与感动。', bad: ['这句话写得非常好，让人觉得乌鸦飞得很快，很厉害。', '运用了静态描写，写出了夕阳静止不动的样子。', '运用了列数字的方法，准确说明了乌鸦飞行的速度。'], exp: '完美命中 3 步采分公式：① 动态描写 → ② 写出秋昏生机与温情 → ③ 表达作者喜爱与感动！' },
-    { stem: '王维《山居秋暝》写“竹喧归浣女，莲动下渔舟”的作用，最准确的赏析是（ ）。', ok: '以动衬静，用洗衣姑娘的笑声和渔舟拨动莲叶的动态，反衬出秋夜山林的清幽与人情美。', bad: ['说明山里非常吵闹，诗人嫌大家太打扰他睡觉。', '纯静态描写，说明竹子和莲花一动不动。', '主要为了介绍当地渔民打鱼的赚钱方式。'], exp: '经典考点「以动衬静」：表面写人声和船动，实则更衬托出空山秋夜的幽静与淳朴生活气息！' },
-    { stem: '如果要按《语文园地七》要求把“院子里的桂花开了”写具体，下面改写最好、最有动态画面感的是（ ）。', ok: '秋风轻轻吹过，细小的桂花在枝头微微颤动，扑簌簌地飘落下来，把整个院子都染得香甜甜的。', bad: ['院子里的桂花开了，而且开得真的非常非常多，很香。', '院子里种着一棵高大约三米五的桂花树。', '桂花开了，我非常高兴。'], exp: '把画面写具体=加入颜色/形态 + 动词（吹过、颤动、飘落）+ 感官（香甜甜），画面立刻活起来！' }
+  // 3) 动静描写与微阅读（3题：动静判别 + 采分赏析 + 双问微阅读）
+  dynJudge: [
+    { key: 'dj1', kp: 'KP4', stem: '判断句子描写手法：（ ）\n“那么多的绿叶，一簇堆在另一簇上面，不留一点儿缝隙。”', ok: '静态描写（写出了榕树枝叶繁茂的形态）', bad: ['动态描写（写树叶随风狂舞）', '人物语言描写', '心理活动描写'], exp: '抓住“堆”“不留缝隙”写静止形态与数量，没有动作变化，属于静态描写。' },
+    { key: 'dj2', kp: 'KP4', stem: '判断句子描写手法：（ ）\n“即使是蒙蒙细雨的夜晚，也有一只两只萤火虫，闪着朦胧的微光在飞行。”', ok: '动态描写（抓住“闪着”“飞行”写活夏夜）', bad: ['静态描写（只写雨夜安静）', '人物外貌描写', '对比论证'], exp: '抓住动词「闪着」「飞行」，写出动态生机，属于动态描写。' },
+    { key: 'dj3', kp: 'KP4', stem: '判断句子描写手法：（ ）\n“大的，小的，花的，黑的，有的站在树枝上叫，有的飞起来，有的在扑翅膀。”', ok: '动态描写（连续动作写出群鸟欢腾的热闹）', bad: ['静态描写（只写静止姿态）', '说明文列数字', '远近静止对比'], exp: '连用「叫」「飞起来」「扑翅膀」三个动词，把群鸟热闹的动态画面写活了！' }
   ],
-
-  // KP6: 微阅读（分步 2 小问，结构化采分训练）
+  dynScore: [
+    { key: 'ds1', kp: 'KP4', stem: '赏析“夕阳斜照西山时，动人的是点点归鸦急急匆匆地朝窠里飞去。”最踩中阅卷采分点的是（ ）。', ok: '运用动态描写，抓住“急急匆匆地飞去”，写出秋日黄昏的生机与温情，表达作者的喜爱与感动。', bad: ['这句话写得非常好，让人觉得乌鸦飞得很快。', '运用静态描写，写夕阳静止不动的样子。', '运用列数字，说明乌鸦飞行速度。'], exp: '踩分 3 步：① 动态描写 → ② 秋昏生机与温情 → ③ 喜爱与感动。' },
+    { key: 'ds2', kp: 'KP4', stem: '要把“院子里的桂花开了”写具体并带有动态画面感，最恰当的改写是（ ）。', ok: '秋风轻轻吹过，细小的桂花在枝头微微颤动，扑簌簌地飘落下来，把院子染得香甜甜的。', bad: ['院子里的桂花开了，而且开得非常多，很香。', '院子里种着一棵三米高的桂花树。', '桂花开了，我非常高兴。'], exp: '加入颜色/形态 + 动词（吹过、颤动、飘落）+ 感官描写，画面立刻活起来！' }
+  ],
   microRead: [
     {
+      key: 'mr1', kp: 'KP6',
       title: '课内微阅读 · 《鸟的天堂》节选',
       passage: '起初周围是静寂的。后来忽然起了一声鸟叫。我们把手一拍，便看见一只大鸟飞了起来。接着又看见第二只，第三只。我们继续拍掌，树上就变得热闹了，到处都是鸟声，到处都是鸟影。大的，小的，花的，黑的，有的站在树枝上叫，有的飞起来，有的在扑翅膀。',
-      q1: {
-        prompt: '① 这段话展现了景物从（ ）到（ ）的变化过程：',
-        ok: '静态（静寂无声） → 动态（群鸟热闹欢腾）',
-        bad: ['动态（群鸟纷飞） → 静态（万籁俱寂）', '白天 → 黑夜', '春天 → 冬天']
-      },
-      q2: {
-        prompt: '② 划横线句“有的站在树枝上叫，有的飞起来，有的在扑翅膀”的表达效果是（选最踩分的一项）：',
-        ok: '运用排比和动态描写，生动写出鸟儿姿态各异、生机勃勃的热闹景象，表达作者的惊喜与赞美。',
-        bad: ['说明这棵树上的鸟长得颜色一模一样。', '运用静态描写，说明鸟儿们全都睡着了。', '只是随便举了三个例子，没什么特别作用。']
-      },
-      exp: '微阅读两步法：① 抓过渡词「起初静寂 → 后来热闹」定调由静到动；② 按「手法(排比+动态)+特点(姿态各异、热闹生机)+情感(惊喜赞美)」稳拿满分！'
+      q1: { prompt: '① 这段话展现了景物从（ ）到（ ）的变化过程：', ok: '静态（静寂无声） → 动态（群鸟热闹欢腾）', bad: ['动态 → 静态', '白天 → 黑夜', '春天 → 冬天'] },
+      q2: { prompt: '② 结尾“有的站在树枝上叫，有的飞起来，有的在扑翅膀”的表达效果（选最踩分项）：', ok: '运用排比和动态描写，生动写出鸟儿姿态各异、生机勃勃的热闹景象，表达惊喜与赞美。', bad: ['说明鸟长得颜色一模一样。', '运用静态描写，说明鸟都睡着了。', '随便举了三个例子，没特别作用。'] },
+      exp: '先抓过渡词「起初静寂 → 后来热闹」定调由静到动；再按「手法(排比+动态)+特点+情感」踩分！'
     },
     {
+      key: 'mr2', kp: 'KP6',
       title: '课外写景微阅读 · 《荷塘晨韵》',
       passage: '清晨的荷塘笼罩着一层薄雾，碧绿的荷叶挨挨挤挤地铺满水面，粉红的荷花像羞答答的少女亭亭玉立。忽然，一阵微风拂过，荷叶翻起层层绿浪，叶心滚圆的露珠顺着叶脉滑落，“叮咚”一声滴进水里，惊得几尾小红鱼摆着尾巴，飞快地钻进了水草深处。',
-      q1: {
-        prompt: '① 文段中，第一句主要运用了（ ）描写，第二句“拂过、翻起、滑落、钻进”运用了（ ）描写：',
-        ok: '静态描写；动态描写',
-        bad: ['动态描写；静态描写', '外貌描写；语言描写', '全是静态描写']
-      },
-      q2: {
-        prompt: '② 第二句写露珠滑落和小红鱼钻进水草，最准确的赏析（踩中采分点）是：',
-        ok: '通过一系列细腻的动态描写，写活了清晨荷塘的灵动与生机，表达了作者对大自然美景的喜爱。',
-        bad: ['写出了小红鱼胆子特别小，被露珠吓坏了。', '说明清晨的荷塘风太大，很不安全。', '只写了荷叶的颜色是绿色的。']
-      },
-      exp: '抓动词秒判动静：前句写荷叶荷花静止形态（静态），后句连用「拂、翻、滑、滴、摆、钻」（动态），动静结合让清晨荷塘灵动鲜活！'
+      q1: { prompt: '① 文段中，第一句主要是（ ）描写，第二句“拂过、翻起、滑落、钻进”是（ ）描写：', ok: '静态描写；动态描写', bad: ['动态描写；静态描写', '外貌描写；语言描写', '全是静态描写'] },
+      q2: { prompt: '② 第二句写露珠滑落和小红鱼钻进水草，最踩中采分点的赏析是：', ok: '通过一系列细腻的动态描写，写活了清晨荷塘的灵动与生机，表达了作者的喜爱之情。', bad: ['写出了小红鱼胆子特别小。', '说明清晨风太大很不安全。', '只写了荷叶是绿色的。'] },
+      exp: '抓动词秒判动静：前句静态形态，后句连用「拂、翻、滑、滴、摆、钻」写出灵动生机！'
     },
     {
+      key: 'mr3', kp: 'KP6',
       title: '课外写景微阅读 · 《山村黄昏》',
       passage: '太阳渐渐沉到西山背后，天空抹上了一层温柔的橘红色。村口的老槐树静静伫立在晚风里，青灰色的屋瓦错落有致。这时，家家户户的烟囱里升起袅袅炊烟，晚归的牛羊慢悠悠地踏过石桥，牧童清脆的歌声顺着溪水飘向远方，整个山村一下子活了起来。',
-      q1: {
-        prompt: '① 文段最后说“整个山村一下子活了起来”，是因为加入了哪些动态画面？（ ）',
-        ok: '炊烟袅袅升起、牛羊慢悠悠过桥、牧童歌声飘远',
-        bad: ['老槐树静静伫立、青灰色屋瓦错落有致', '太阳静止不动、山村没有任何声音', '天空涂抹着橘红色']
-      },
-      q2: {
-        prompt: '② 整段话采用“先静后动”的写法，最恰当的赏析是（选最踩分的一项）：',
-        ok: '动静结合，既写出山村黄昏的宁静祥和，又增添了温暖的生活气息，表达了作者的喜爱与向往。',
-        bad: ['说明山村到了晚上非常吵闹，让人心烦。', '只写了太阳落山的颜色变化，没有写人的活动。', '表达了作者急着离开山村的焦急心情。']
-      },
-      exp: '抓“静静伫立/错落有致”为静态，“升起/踏过/飘向”为动态；先静后动，既宁静又有烟火气！'
+      q1: { prompt: '① “整个山村一下子活了起来”是因为加入了哪些动态画面？（ ）', ok: '炊烟袅袅升起、牛羊慢悠悠过桥、牧童歌声飘远', bad: ['老槐树静静伫立、青灰色屋瓦错落有致', '太阳静止不动、没有任何声音', '天空涂抹着橘红色'] },
+      q2: { prompt: '② 整段话采用“先静后动”的写法，最恰当的赏析是：', ok: '动静结合，既写出山村黄昏的宁静祥和，又增添了温暖的生活气息，表达了作者的喜爱与向往。', bad: ['说明山村晚上非常吵闹。', '只写了太阳落山的颜色变化。', '表达了作者急着离开的焦急心情。'] },
+      exp: '抓“静静伫立”为静态，“升起/踏过/飘向”为动态；先静后动，既宁静又有烟火气！'
     }
   ]
 };
 
-function generatePaper(tier, seq, lastPicks = {}) {
-  const picks = { ...lastPicks };
-  const paperId = `${tier}_${seq}_${Date.now()}`;
-  const qs = [];
-
-  // Q1: KP1 读音/多音字
-  const pronPool = tier === 'basic' ? POOLS.bPron : POOLS.sPron;
-  const p1 = pickAvoid(pronPool, picks.q1); picks.q1 = p1.idx;
-  const c1 = makeShuffledChoices(p1.item.ok, p1.item.bad);
-  qs.push({ id: 'Q1', section: tier === 'basic' ? '字音基础' : '多音字辨析', kp: 'KP1', type: 'choice', stem: p1.item.stem, options: c1.options, answer: c1.answer, exp: p1.item.exp });
-
-  // Q2: KP2 字形错别字
-  const p2 = pickAvoid(POOLS.bWord, picks.q2); picks.q2 = p2.idx;
-  const c2 = makeShuffledChoices(p2.item.ok, p2.item.bad);
-  qs.push({ id: 'Q2', section: '错别字辨析', kp: 'KP2', type: 'choice', stem: p2.item.stem, options: c2.options, answer: c2.answer, exp: p2.item.exp });
-
-  // Q3: KP2 看拼音写词语 + 田字格手写板
-  const p3 = pickAvoid(POOLS.pinyinWrite, picks.q3); picks.q3 = p3.idx;
-  const c3 = makeShuffledChoices(p3.item.ok, p3.item.bad);
-  qs.push({ id: 'Q3', section: '看拼音写词 · 含田字格', kp: 'KP2', type: 'choice', handwriteTarget: p3.item.ok, pinyin: p3.item.pinyin, hint: p3.item.hint, stem: `先在下方田字格用手写笔练写，再选出完全正确的词语：`, options: c3.options, answer: c3.answer, exp: p3.item.exp });
-
-  // Q4: KP3 古诗词词义与意境
-  const p4 = pickAvoid(POOLS.poemMeaning, picks.q4); picks.q4 = p4.idx;
-  const c4 = makeShuffledChoices(p4.item.ok, p4.item.bad);
-  qs.push({ id: 'Q4', section: '古诗词理解', kp: 'KP3', type: 'choice', stem: p4.item.stem, options: c4.options, answer: c4.answer, exp: p4.item.exp });
-
-  // Q5: KP3 古诗词默写易错字
-  const p5 = pickAvoid(POOLS.poemDictate, picks.q5); picks.q5 = p5.idx;
-  const c5 = makeShuffledChoices(p5.item.ok, p5.item.bad);
-  qs.push({ id: 'Q5', section: '古诗词默写辨析', kp: 'KP3', type: 'choice', stem: p5.item.stem, options: c5.options, answer: c5.answer, exp: p5.item.exp });
-
-  // Q6: KP5 课文细节判断
-  const p6 = pickAvoid(POOLS.textTF, picks.q6); picks.q6 = p6.idx;
-  qs.push({ id: 'Q6', section: '课文细节判断', kp: 'KP5', type: 'tf', stem: p6.item.stem, answer: p6.item.ans, exp: p6.item.exp });
-
-  // Q7: KP4 动静描写判别
-  const p7 = pickAvoid(POOLS.dynStatic, picks.q7); picks.q7 = p7.idx;
-  const c7 = makeShuffledChoices(p7.item.ok, p7.item.bad);
-  qs.push({ id: 'Q7', section: '核心要素 · 动静判别', kp: 'KP4', type: 'choice', stem: p7.item.stem, options: c7.options, answer: c7.answer, exp: p7.item.exp });
-
-  // Q8: KP5 课文重点句含义
-  const p8 = pickAvoid(POOLS.textKey, picks.q8); picks.q8 = p8.idx;
-  const c8 = makeShuffledChoices(p8.item.ok, p8.item.bad);
-  qs.push({ id: 'Q8', section: '课文精读理解', kp: 'KP5', type: 'choice', stem: p8.item.stem, options: c8.options, answer: c8.answer, exp: p8.item.exp });
-
-  // Q9: KP4 动静描写作用赏析
-  const p9 = pickAvoid(POOLS.dynEffect, picks.q9); picks.q9 = p9.idx;
-  const c9 = makeShuffledChoices(p9.item.ok, p9.item.bad);
-  qs.push({ id: 'Q9', section: '动静赏析采分', kp: 'KP4', type: 'choice', stem: p9.item.stem, options: c9.options, answer: c9.answer, exp: p9.item.exp });
-
-  // Q10: KP6 微阅读实战（2 小问）
-  const p10 = pickAvoid(POOLS.microRead, picks.q10); picks.q10 = p10.idx;
-  const sub1 = makeShuffledChoices(p10.item.q1.ok, p10.item.q1.bad);
-  const sub2 = makeShuffledChoices(p10.item.q2.ok, p10.item.q2.bad);
-  qs.push({
-    id: 'Q10', section: '微阅读 · 双问采分', kp: 'KP6', type: 'reading',
-    passageTitle: p10.item.title, passage: p10.item.passage,
-    stem: '阅读下面短文，完成 2 道采分小问（两问全对得 10 分）：',
-    subQs: [
-      { key: 's1', prompt: p10.item.q1.prompt, options: sub1.options, answer: sub1.answer },
-      { key: 's2', prompt: p10.item.q2.prompt, options: sub2.options, answer: sub2.answer }
-    ],
-    exp: p10.item.exp
-  });
-
-  return { paperId, tier, seq, questions: qs, picks };
-}
-
-function generateMicroPostPair(kpId, round = 0) {
-  const r = round;
-  if (kpId === 'KP1') {
-    const a = POOLS.bPron[r % POOLS.bPron.length];
-    const b = POOLS.sPron[(r + 1) % POOLS.sPron.length];
-    const ca = makeShuffledChoices(a.ok, a.bad), cb = makeShuffledChoices(b.ok, b.bad);
-    return [
-      { id: `P1_1_${r}`, kp: 'KP1', type: 'choice', stem: `【通关题1】${a.stem}`, options: ca.options, answer: ca.answer, exp: a.exp },
-      { id: `P1_2_${r}`, kp: 'KP1', type: 'choice', stem: `【通关题2】${b.stem}`, options: cb.options, answer: cb.answer, exp: b.exp }
-    ];
-  }
-  if (kpId === 'KP2') {
-    const a = POOLS.bWord[r % POOLS.bWord.length];
-    const b = POOLS.pinyinWrite[(r + 1) % POOLS.pinyinWrite.length];
-    const ca = makeShuffledChoices(a.ok, a.bad), cb = makeShuffledChoices(b.ok, b.bad);
-    return [
-      { id: `P2_1_${r}`, kp: 'KP2', type: 'choice', stem: `【通关题1】${a.stem}`, options: ca.options, answer: ca.answer, exp: a.exp },
-      { id: `P2_2_${r}`, kp: 'KP2', type: 'choice', stem: `【通关题2】根据拼音「${b.pinyin}」（${b.hint}），选出正确词语：`, options: cb.options, answer: cb.answer, exp: b.exp }
-    ];
-  }
-  if (kpId === 'KP3') {
-    const a = POOLS.poemMeaning[r % POOLS.poemMeaning.length];
-    const b = POOLS.poemDictate[(r + 1) % POOLS.poemDictate.length];
-    const ca = makeShuffledChoices(a.ok, a.bad), cb = makeShuffledChoices(b.ok, b.bad);
-    return [
-      { id: `P3_1_${r}`, kp: 'KP3', type: 'choice', stem: `【通关题1】${a.stem}`, options: ca.options, answer: ca.answer, exp: a.exp },
-      { id: `P3_2_${r}`, kp: 'KP3', type: 'choice', stem: `【通关题2】${b.stem}`, options: cb.options, answer: cb.answer, exp: b.exp }
-    ];
-  }
-  if (kpId === 'KP4') {
-    const a = POOLS.dynStatic[r % POOLS.dynStatic.length];
-    const b = POOLS.dynEffect[r % POOLS.dynEffect.length];
-    const ca = makeShuffledChoices(a.ok, a.bad), cb = makeShuffledChoices(b.ok, b.bad);
-    return [
-      { id: `P4_1_${r}`, kp: 'KP4', type: 'choice', stem: `【通关题1】${a.stem}`, options: ca.options, answer: ca.answer, exp: a.exp },
-      { id: `P4_2_${r}`, kp: 'KP4', type: 'choice', stem: `【通关题2】${b.stem}`, options: cb.options, answer: cb.answer, exp: b.exp }
-    ];
-  }
-  if (kpId === 'KP5') {
-    const a = POOLS.textTF[r % POOLS.textTF.length];
-    const b = POOLS.textKey[r % POOLS.textKey.length];
-    const cb = makeShuffledChoices(b.ok, b.bad);
-    return [
-      { id: `P5_1_${r}`, kp: 'KP5', type: 'tf', stem: `【通关题1】判断对错：${a.stem}`, answer: a.ans, exp: a.exp },
-      { id: `P5_2_${r}`, kp: 'KP5', type: 'choice', stem: `【通关题2】${b.stem}`, options: cb.options, answer: cb.answer, exp: b.exp }
-    ];
-  }
-  const m = POOLS.microRead[r % POOLS.microRead.length];
-  const s1 = makeShuffledChoices(m.q1.ok, m.q1.bad);
-  const s2 = makeShuffledChoices(m.q2.ok, m.q2.bad);
-  return [
-    { id: `P6_1_${r}`, kp: 'KP6', type: 'choice', passageTitle: m.title, passage: m.passage, stem: `【通关题1】${m.q1.prompt}`, options: s1.options, answer: s1.answer, exp: m.exp },
-    { id: `P6_2_${r}`, kp: 'KP6', type: 'choice', stem: `【通关题2】${m.q2.prompt}`, options: s2.options, answer: s2.answer, exp: m.exp }
-  ];
-}
-
 // =========================================================================
-// 3. STATE + STAR REWARD LEDGER (80+ POINTS EARN STARS)
+// 2. STATE + WRONG BOOK + STAR REWARDS
 // =========================================================================
-const STORE_KEY = 'cn_u7_v10';
-const DS_CFG_KEY = 'math_u6_deepseek_cfg_v1'; // Share local-only Key with Math demo on same origin!
+const STORE_KEY = 'cn_u7_v20';
+const DS_CFG_KEY = 'math_u6_deepseek_cfg_v1';
 
 let state = {
   tier: 'basic',
@@ -962,21 +527,14 @@ let state = {
   lastPicks: {},
   currentPaper: null,
   qIdx: 0,
-  preAnswers: {},
+  preAnswers: {},     // for blind: { selfOk: true/false, revealed: true, aiMsg: '' }; for obj: 'A'/'T'; for reading: {s1,s2}
   preSubmitted: false,
-  lastEarnedStars: 0,
-  weakKps: [],
-  wrongDetails: [],
   score: 0,
-  activeKp: 'KP1',
-  activePoemKey: 'shanju',
-  dissectLit: {},
-  postRoundByKp: {},
-  postBankCache: {},
-  postAnswers: {},
-  kpChecked: {},
-  fixedKps: [],
-  aiReviews: {},
+  lastEarnedStars: 0,
+  wrongItems: [],     // current paper wrong items for Stage 2 repair cards
+  repairedKeys: [],   // repaired keys in current paper
+  repairQuizAns: {},  // mini-check answers inside repair cards
+  wrongBook: [],      // persistent cross-paper wrong book: [{ key, kind, kp, streak, addedAt, meta }]
   stars: 0,
   awardedPapers: [],
   awardedRepairs: [],
@@ -988,46 +546,181 @@ try {
   const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
   state = { ...state, ...saved };
   if (!state.seqByTier) state.seqByTier = { basic: 1, standard: 0 };
-  if (!state.tierBest) state.tierBest = { basic: null, standard: null };
-  if (!state.postRoundByKp) state.postRoundByKp = {};
-  if (!state.postBankCache) state.postBankCache = {};
+  if (!state.wrongBook) state.wrongBook = [];
+  if (!state.wrongItems) state.wrongItems = [];
+  if (!state.repairedKeys) state.repairedKeys = [];
+  if (!state.repairQuizAns) state.repairQuizAns = {};
   if (!state.awardedPapers) state.awardedPapers = [];
   if (!state.awardedRepairs) state.awardedRepairs = [];
+  if (!state.tierBest) state.tierBest = { basic: null, standard: null };
   if (!state.history) state.history = [];
-  if (!state.dissectLit) state.dissectLit = {};
 } catch (_) {}
-
-if (!state.currentPaper || !Array.isArray(state.currentPaper.questions) || state.currentPaper.questions.length !== 10) {
-  state.currentPaper = generatePaper('basic', 1, state.lastPicks);
-  state.lastPicks = state.currentPaper.picks || {};
-}
 
 function saveState() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
 }
 
-function calcExamStars(tier, score) {
-  if (score < 80) return 0;
-  if (tier === 'basic') {
-    if (score === 100) return 3;
-    if (score >= 90) return 2;
-    return 1;
+function buildQuestionFromSpec(slotId, spec, isRevived = false) {
+  if (spec.kind === 'dictate') {
+    return {
+      id: slotId, key: spec.key, kind: 'dictate', kp: spec.kp, isRevived,
+      section: '真·盲写听写（无选项）',
+      pinyin: spec.pinyin, speak: spec.speak, hint: spec.hint,
+      target: spec.target, mnemonic: spec.mnemonic, cells: spec.target.length,
+      stem: '听语音或看拼音，直接在田字格盲写这个词语（写完点「查验字形」）：'
+    };
   }
-  if (score === 100) return 4;
-  if (score >= 90) return 3;
-  return 2;
+  if (spec.kind === 'poemBlind') {
+    return {
+      id: slotId, key: spec.key, kind: 'poemBlind', kp: spec.kp, poemKey: spec.poemKey, isRevived,
+      section: '真·古诗名句盲写',
+      speak: spec.speak, hint: spec.hint, target: spec.target, lineFull: spec.lineFull,
+      mnemonic: spec.mnemonic, cells: spec.target.length,
+      stem: spec.prompt
+    };
+  }
+  if (spec.kind === 'tf') {
+    return {
+      id: slotId, key: spec.key, kind: 'tf', kp: spec.kp, isRevived,
+      section: '课文细节判断', stem: spec.stem, answer: spec.ans, exp: spec.exp
+    };
+  }
+  if (spec.kind === 'reading') {
+    const s1 = makeShuffledChoices(spec.q1.ok, spec.q1.bad);
+    const s2 = makeShuffledChoices(spec.q2.ok, spec.q2.bad);
+    return {
+      id: slotId, key: spec.key, kind: 'reading', kp: spec.kp, isRevived,
+      section: '写景微阅读 · 双问采分',
+      passageTitle: spec.title, passage: spec.passage,
+      stem: '阅读下面短文，完成 2 道采分小问（两问全对得 10 分）：',
+      subQs: [
+        { key: 's1', prompt: spec.q1.prompt, options: s1.options, answer: s1.answer },
+        { key: 's2', prompt: spec.q2.prompt, options: s2.options, answer: s2.answer }
+      ],
+      exp: spec.exp
+    };
+  }
+  const ch = makeShuffledChoices(spec.ok, spec.bad);
+  return {
+    id: slotId, key: spec.key, kind: 'choice', kp: spec.kp, poemKey: spec.poemKey || null, isRevived,
+    section: spec.section || '语基与赏析', stem: spec.stem,
+    options: ch.options, answer: ch.answer, exp: spec.exp
+  };
 }
 
-function getRankInfo(stars) {
-  if (stars >= 30) return { title: '👑 第七单元状元', next: null, base: 30 };
-  if (stars >= 15) return { title: '✨ 绘景魔法师', next: 30, base: 15 };
-  if (stars >= 5) return { title: '📜 诗韵小能手', next: 15, base: 5 };
-  return { title: '🌱 词句萌新', next: 5, base: 0 };
+function findSpecByKey(key) {
+  for (const it of DICTATE_WORDS) if (it.key === key) return { ...it, kind: 'dictate' };
+  for (const it of POEM_BLIND) if (it.key === key) return { ...it, kind: 'poemBlind' };
+  for (const it of OBJ_POOLS.bPron) if (it.key === key) return { ...it, kind: 'choice', section: '字音基础' };
+  for (const it of OBJ_POOLS.sPron) if (it.key === key) return { ...it, kind: 'choice', section: '多音字辨析' };
+  for (const it of OBJ_POOLS.poemUnderstand) if (it.key === key) return { ...it, kind: 'choice', section: '古诗意境理解' };
+  for (const it of OBJ_POOLS.textTF) if (it.key === key) return { ...it, kind: 'tf' };
+  for (const it of OBJ_POOLS.textKey) if (it.key === key) return { ...it, kind: 'choice', section: '课文重点句' };
+  for (const it of OBJ_POOLS.dynJudge) if (it.key === key) return { ...it, kind: 'choice', section: '动静描写判别' };
+  for (const it of OBJ_POOLS.dynScore) if (it.key === key) return { ...it, kind: 'choice', section: '动静赏析采分' };
+  for (const it of OBJ_POOLS.microRead) if (it.key === key) return { ...it, kind: 'reading' };
+  return null;
 }
 
-function updateStarPill() {
-  const r = getRankInfo(state.stars);
-  document.getElementById('star-pill-btn').textContent = `⭐ ${state.stars} 颗星 · ${r.title.replace(/^[^\s]+\s/, '')}`;
+function generatePaper(tier, seq, lastPicks = {}, wrongBook = []) {
+  const picks = { ...lastPicks };
+  const paperId = `${tier}_${seq}_${Date.now()}`;
+  const usedKeys = new Set();
+
+  // Pick up to 2 revived items from wrongBook (1 blind-write if any + 1 objective if any)
+  const revivedBlind = wrongBook.find(w => (w.kind === 'dictate' || w.kind === 'poemBlind'));
+  const revivedObj = wrongBook.find(w => (w.kind === 'choice' || w.kind === 'tf'));
+
+  const qs = [];
+
+  // Q1: 听写盲写 1 (优先复活错字)
+  let s1 = (revivedBlind && revivedBlind.kind === 'dictate') ? findSpecByKey(revivedBlind.key) : null;
+  const rev1 = Boolean(s1);
+  if (!s1) s1 = { ...pickAvoid(DICTATE_WORDS, picks.q1), kind: 'dictate' };
+  picks.q1 = s1.key; usedKeys.add(s1.key);
+  qs.push(buildQuestionFromSpec('Q1', s1, rev1));
+
+  // Q2: 听写盲写 2 (不重复 Q1)
+  const dwPool2 = DICTATE_WORDS.filter(d => !usedKeys.has(d.key));
+  const s2 = { ...pickAvoid(dwPool2, picks.q2), kind: 'dictate' };
+  picks.q2 = s2.key; usedKeys.add(s2.key);
+  qs.push(buildQuestionFromSpec('Q2', s2, false));
+
+  // Q3: 古诗名句盲写 (优先复活错诗)
+  let s3 = (revivedBlind && revivedBlind.kind === 'poemBlind') ? findSpecByKey(revivedBlind.key) : null;
+  const rev3 = Boolean(s3);
+  if (!s3) s3 = { ...pickAvoid(POEM_BLIND, picks.q3), kind: 'poemBlind' };
+  picks.q3 = s3.key; usedKeys.add(s3.key);
+  qs.push(buildQuestionFromSpec('Q3', s3, rev3));
+
+  // Q4: 读音/多音字 (优先复活错题)
+  let s4 = (revivedObj && (revivedObj.kp === 'KP1')) ? findSpecByKey(revivedObj.key) : null;
+  const rev4 = Boolean(s4);
+  if (!s4) s4 = { ...pickAvoid(tier === 'basic' ? OBJ_POOLS.bPron : OBJ_POOLS.sPron, picks.q4), kind: 'choice', section: tier === 'basic' ? '字音基础' : '多音字辨析' };
+  picks.q4 = s4.key; usedKeys.add(s4.key);
+  qs.push(buildQuestionFromSpec('Q4', s4, rev4));
+
+  // Q5: 古诗意境理解 (优先复活错题)
+  let s5 = (!rev4 && revivedObj && revivedObj.kp === 'KP3') ? findSpecByKey(revivedObj.key) : null;
+  const rev5 = Boolean(s5);
+  if (!s5) s5 = { ...pickAvoid(OBJ_POOLS.poemUnderstand, picks.q5), kind: 'choice', section: '古诗意境理解' };
+  picks.q5 = s5.key; usedKeys.add(s5.key);
+  qs.push(buildQuestionFromSpec('Q5', s5, rev5));
+
+  // Q6: 课文细节判断 (TF)
+  let s6 = (!rev4 && !rev5 && revivedObj && revivedObj.kind === 'tf') ? findSpecByKey(revivedObj.key) : null;
+  const rev6 = Boolean(s6);
+  if (!s6) s6 = { ...pickAvoid(OBJ_POOLS.textTF, picks.q6), kind: 'tf' };
+  picks.q6 = s6.key; usedKeys.add(s6.key);
+  qs.push(buildQuestionFromSpec('Q6', s6, rev6));
+
+  // Q7: 课文重点句含义
+  const s7 = { ...pickAvoid(OBJ_POOLS.textKey, picks.q7), kind: 'choice', section: '课文重点句' };
+  picks.q7 = s7.key; usedKeys.add(s7.key);
+  qs.push(buildQuestionFromSpec('Q7', s7, false));
+
+  // Q8: 动静描写判别
+  let s8 = (!rev4 && !rev5 && !rev6 && revivedObj && revivedObj.kp === 'KP4') ? findSpecByKey(revivedObj.key) : null;
+  const rev8 = Boolean(s8);
+  if (!s8) s8 = { ...pickAvoid(OBJ_POOLS.dynJudge, picks.q8), kind: 'choice', section: '动静描写判别' };
+  picks.q8 = s8.key; usedKeys.add(s8.key);
+  qs.push(buildQuestionFromSpec('Q8', s8, rev8));
+
+  // Q9: 动静赏析采分
+  const s9 = { ...pickAvoid(OBJ_POOLS.dynScore, picks.q9), kind: 'choice', section: '动静赏析采分' };
+  picks.q9 = s9.key; usedKeys.add(s9.key);
+  qs.push(buildQuestionFromSpec('Q9', s9, false));
+
+  // Q10: 写景微阅读（2小问）
+  const s10 = { ...pickAvoid(OBJ_POOLS.microRead, picks.q10), kind: 'reading' };
+  picks.q10 = s10.key; usedKeys.add(s10.key);
+  qs.push(buildQuestionFromSpec('Q10', s10, false));
+
+  return { paperId, tier, seq, questions: qs, picks };
+}
+
+if (!state.currentPaper || !Array.isArray(state.currentPaper.questions) || state.currentPaper.questions.length !== 10) {
+  state.currentPaper = generatePaper('basic', 1, state.lastPicks, state.wrongBook);
+  state.lastPicks = state.currentPaper.picks || {};
+}
+
+// =========================================================================
+// 3. HELPERS: SPEECH, STARS, WRONG BOOK, MODALS
+// =========================================================================
+function speakZh(text) {
+  try {
+    if (!('speechSynthesis' in window)) {
+      showToast('当前浏览器不支持语音报读，请直接看拼音或提示');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  } catch (_) {
+    showToast('语音报读暂不可用，请直接看拼音作答');
+  }
 }
 
 function showToast(msg) {
@@ -1038,18 +731,62 @@ function showToast(msg) {
   el._t = setTimeout(() => el.classList.remove('show'), 2800);
 }
 
+function calcExamStars(tier, score) {
+  if (score < 80) return 0;
+  if (tier === 'basic') return score === 100 ? 3 : (score >= 90 ? 2 : 1);
+  return score === 100 ? 4 : (score >= 90 ? 3 : 2);
+}
+
+function getRankInfo(stars) {
+  if (stars >= 30) return { title: '👑 第七单元状元', next: null, base: 30 };
+  if (stars >= 15) return { title: '✨ 绘景魔法师', next: 30, base: 15 };
+  if (stars >= 5) return { title: '📜 诗韵小能手', next: 15, base: 5 };
+  return { title: '🌱 词句萌新', next: 5, base: 0 };
+}
+
+function updateTopBadges() {
+  const r = getRankInfo(state.stars);
+  document.getElementById('star-pill-btn').textContent = `⭐ ${state.stars} 颗星 · ${r.title.replace(/^[^\s]+\s/, '')}`;
+  document.getElementById('wrongbook-btn').textContent = `📕 错题本 (${state.wrongBook.length})`;
+}
+
 function formatNow() {
   const d = new Date();
   const p = n => String(n).padStart(2, '0');
   return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
+function openWrongBookModal() {
+  const listHtml = state.wrongBook.length === 0
+    ? '<div style="text-align:center;color:var(--muted);padding:18px;font-size:14px;">🎉 太棒了！当前错题复活本是空的！做错的字词和题会自动收进这里。</div>'
+    : state.wrongBook.map(w => {
+        const spec = findSpecByKey(w.key);
+        const label = spec ? (spec.target || spec.stem.slice(0, 26) + '…') : w.key;
+        return `<div class="hist-row">
+          <div><span class="tag revive">${w.kp}</span> &nbsp;<strong>${label}</strong></div>
+          <div style="font-size:12px;color:var(--muted);">已连续对 ${w.streak}/2 次</div>
+        </div>`;
+      }).join('');
+  document.getElementById('wrongbook-modal-body').innerHTML = `
+    <h3 style="margin:0 0 6px;">📕 跨卷错题复活本（共 ${state.wrongBook.length} 题）</h3>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">
+      做错的题会自动收进这里；下次点「🔄 换一套新卷」时，系统会优先把它们混进新卷复查，<strong>连续答对 2 次</strong>才自动移出销号！
+    </p>
+    ${listHtml}
+    <div style="text-align:right;margin-top:12px;">
+      <button class="primary-btn" style="padding:9px 18px;" onclick="closeWrongBookModal()">知道了</button>
+    </div>
+  `;
+  document.getElementById('wrongbook-modal').classList.add('open');
+}
+function closeWrongBookModal() { document.getElementById('wrongbook-modal').classList.remove('open'); }
+
 function openHonorModal() {
   const r = getRankInfo(state.stars);
   const pct = r.next ? Math.min(100, Math.round(((state.stars - r.base) / (r.next - r.base)) * 100)) : 100;
-  const nextTxt = r.next ? `再攒 ${r.next - state.stars} 颗星就能升级到下一称号！` : '🎉 已解锁最高荣誉「第七单元状元」！';
+  const nextTxt = r.next ? `再攒 ${r.next - state.stars} 颗星升级下一称号！` : '🎉 已解锁最高称号「第七单元状元」！';
   const histHtml = state.history.length === 0
-    ? '<div style="text-align:center;color:var(--muted);padding:14px;font-size:13px;">还没有交卷记录，快去闯关赢第一颗星吧！</div>'
+    ? '<div style="text-align:center;color:var(--muted);padding:14px;font-size:13px;">还没有交卷记录，快去做一套卷子赢第一颗星吧！</div>'
     : state.history.slice(0, 12).map(h => `
       <div class="hist-row">
         <div><strong>${h.tier === 'basic' ? '🌱 基础卷' : '🎯 标准卷'} 第${h.seq}套</strong> <span style="color:var(--muted);font-size:12px;">${h.time}</span></div>
@@ -1064,18 +801,17 @@ function openHonorModal() {
       <div class="honor-bar-bg"><div class="honor-bar-fill" style="width:${pct}%"></div></div>
       <div style="font-size:12.5px;font-weight:700;color:#92400E;">${nextTxt}</div>
     </div>
-    <strong style="font-size:14px;">⭐ 拿星规则（每套新卷独立计星）</strong>
     <table class="rule-table">
       <tr><th>分数档</th><th>🌱 基础巩固卷</th><th>🎯 校内标准卷</th></tr>
       <tr><td>80 ～ 89 分</td><td>+1 ⭐</td><td>+2 ⭐</td></tr>
       <tr><td>90 ～ 99 分</td><td>+2 ⭐</td><td>+3 ⭐</td></tr>
       <tr><td>100 分满分</td><td>+3 ⭐</td><td>+4 ⭐</td></tr>
-      <tr><td>全部薄弱点修补变绿</td><td colspan="2">额外奖励 +1 🌟 修补之星！</td></tr>
+      <tr><td>修补完本卷全部错题</td><td colspan="2">额外奖励 +1 🌟 修补之星！</td></tr>
     </table>
     <strong style="font-size:14px;">📜 最近交卷记录（共 ${state.history.length} 次）</strong>
     <div style="margin-top:8px;">${histHtml}</div>
     <div style="text-align:right;margin-top:12px;">
-      <button class="primary-btn" style="padding:10px 22px;" onclick="closeHonorModal()">继续闯关拿星！</button>
+      <button class="primary-btn" style="padding:9px 18px;" onclick="closeHonorModal()">继续闯关拿星！</button>
     </div>
   `;
   document.getElementById('honor-modal').classList.add('open');
@@ -1083,87 +819,56 @@ function openHonorModal() {
 function closeHonorModal() { document.getElementById('honor-modal').classList.remove('open'); }
 
 // =========================================================================
-// 4. STAGE 1: WARMUP INTERACTIONS
+// 4. STAGE 1: ONE-QUESTION EXAM + BLIND TIANZIGE WRITING
 // =========================================================================
-const warmupDone = { 1: false, 2: false, 3: false };
-function triggerWarmup(n) {
-  warmupDone[n] = !warmupDone[n];
-  const on = warmupDone[n];
-  document.getElementById('wcard-' + n).classList.toggle('awakened', on);
-  const tag = document.getElementById('wtag-' + n);
-  tag.textContent = on ? '✓ 已唤醒' : '点下面亮答案';
-  tag.className = 'tag ' + (on ? 'ok' : '');
-
-  if (n === 1) {
-    document.getElementById('wstage-1').innerHTML = on
-      ? `<div class="season-row">
-          <div class="season-chip">🌸 春：<b>黎明</b>（红紫彩云）</div>
-          <div class="season-chip">🌙 夏：<b>夜晚</b>（萤火虫飞舞）</div>
-          <div class="season-chip">🍁 秋：<b>黄昏</b>（归鸦/大雁）</div>
-          <div class="season-chip">❄️ 冬：<b>早晨</b>（落雪/白霜/炭火）</div>
-        </div>`
-      : `<div style="color:#64748B;text-align:center;">清少纳言笔下，春、夏、秋、冬最美的分别是哪个时刻？</div>`;
-  } else if (n === 2) {
-    document.getElementById('wstage-2').innerHTML = on
-      ? `<div><b>傍晚静态：</b>那<span class="hl-sta">翠绿的颜色</span>，明亮地照耀着眼睛，似乎每一片绿叶都有新生命。（<span class="hl-sta">蓝色=静态形态</span>）</div>
-         <div><b>早晨动态：</b>有的<span class="hl-dyn">站在树枝上叫</span>，有的<span class="hl-dyn">飞起来</span>，有的在<span class="hl-dyn">扑翅膀</span>。（<span class="hl-dyn">红色=动态动作</span>）</div>`
-      : `<div><b>傍晚大榕树：</b>那翠绿的颜色，明亮地照耀着我们的眼睛，似乎每一片绿叶上都有一个新的生命在颤动。</div>
-         <div><b>早晨群鸟飞：</b>到处都是鸟声，到处都是鸟影。大的，小的，花的，黑的，有的站在树枝上叫，有的飞起来，有的在扑翅膀。</div>`;
-  } else if (n === 3) {
-    document.getElementById('wstage-3').innerHTML = on
-      ? `<div class="char-grid">
-          <div class="char-cell"><big>浣</big>洗衣·氵</div>
-          <div class="char-cell"><big>暝</big>傍晚·日</div>
-          <div class="char-cell"><big>聒</big>嘈杂·耳</div>
-          <div class="char-cell"><big>畔</big>那畔·田</div>
-          <div class="char-cell"><big>鹭</big>白鹭·鸟</div>
-          <div class="char-cell"><big>鳜</big>鳜鱼·鱼</div>
-          <div class="char-cell"><big>箬</big>竹笠·竹</div>
-          <div class="char-cell"><big>蓑</big>蓑衣·艹</div>
-        </div>`
-      : `<div style="color:#64748B;text-align:center;">《山居秋暝》《枫桥夜泊》《长相思》《渔歌子》里最容易写错的 8 个字是哪些？</div>`;
-  }
+function isQuestionFilled(q) {
+  const v = state.preAnswers[q.id];
+  if (q.kind === 'dictate' || q.kind === 'poemBlind') return Boolean(v && typeof v.selfOk === 'boolean');
+  if (q.kind === 'reading') return Boolean(v && v.s1 && v.s2);
+  return Boolean(v);
 }
 
-function updateWarmupBadges() {
-  const b = state.tierBest.basic, s = state.tierBest.standard;
-  document.getElementById('launch-badge-basic').textContent = b !== null ? `最高 ${b}分 · 80+拿星` : '80+分赢 1~3⭐';
-  document.getElementById('launch-badge-standard').textContent = s !== null ? `最高 ${s}分 · 星星加倍` : '80+分赢 2~4⭐';
+function jumpStage(n) {
+  if (n === 2 && !state.preSubmitted) {
+    showToast('先完成本套 10 题小测并交卷，再看成绩单与修补卡片哦！');
+    return;
+  }
+  [1, 2].forEach(i => {
+    document.getElementById('stage-' + i).classList.toggle('active', i === n);
+    document.getElementById('tab-' + i).classList.toggle('active', i === n);
+  });
+  if (n === 1) renderStage1();
+  if (n === 2) renderStage2();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function startFreshPaper(tier) {
   state.tier = tier;
   state.seqByTier[tier] = (state.seqByTier[tier] || 0) + 1;
-  const paper = generatePaper(tier, state.seqByTier[tier], state.lastPicks);
+  const paper = generatePaper(tier, state.seqByTier[tier], state.lastPicks, state.wrongBook);
   state.currentPaper = paper;
   state.lastPicks = { ...state.lastPicks, ...paper.picks };
   state.qIdx = 0;
   state.preAnswers = {};
   state.preSubmitted = false;
+  state.score = 0;
   state.lastEarnedStars = 0;
-  state.weakKps = [];
-  state.wrongDetails = [];
-  state.postAnswers = {};
-  state.kpChecked = {};
-  state.fixedKps = [];
-  state.aiReviews = {};
+  state.wrongItems = [];
+  state.repairedKeys = [];
+  state.repairQuizAns = {};
   saveState();
   document.getElementById('tab-2').classList.remove('done');
-  jumpStage(2);
-  showToast(`✨ 已为你生成全新「${tier === 'basic' ? '基础巩固卷' : '校内标准卷'} 第 ${paper.seq} 套」！`);
-}
-
-function launchExam(tier) {
-  if (state.currentPaper.tier !== tier || state.preSubmitted) {
-    startFreshPaper(tier);
-  } else {
-    jumpStage(2);
-  }
+  document.getElementById('tab-1').classList.remove('done');
+  jumpStage(1);
+  const revCount = paper.questions.filter(q => q.isRevived).length;
+  showToast(revCount > 0
+    ? `✨ 已生成新卷（含 ${revCount} 道错题本复活题）！`
+    : `✨ 已为你生成全新「${tier === 'basic' ? '基础巩固卷' : '校内标准卷'} 第 ${paper.seq} 套」！`);
 }
 
 function confirmRefreshPaper() {
   const hasWork = Object.keys(state.preAnswers).length > 0 && !state.preSubmitted;
-  if (hasWork && !confirm('确定放弃当前未交的作答，直接换一套全新的 10 题新卷吗？')) return;
+  if (hasWork && !confirm('确定放弃当前未交的作答，直接换一套新卷吗？')) return;
   startFreshPaper(state.tier);
 }
 
@@ -1175,35 +880,14 @@ function switchTierFromExam() {
   startFreshPaper(next);
 }
 
-function jumpStage(n) {
-  if (n === 3 && !state.preSubmitted) {
-    showToast('先完成 10 道小测并交卷，解锁你的专属修补路径哦！');
-    return;
-  }
-  [1, 2, 3].forEach(i => {
-    document.getElementById('stage-' + i).classList.toggle('active', i === n);
-    document.getElementById('tab-' + i).classList.toggle('active', i === n);
-  });
-  if (n === 2) renderStage2();
-  if (n === 3) renderStage3();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// =========================================================================
-// 5. STAGE 2: ONE-QUESTION EXAM + TIANZIGE HANDWRITING PAD
-// =========================================================================
-function isQuestionFilled(q) {
-  const v = state.preAnswers[q.id];
-  if (q.type === 'reading') return v && v.s1 && v.s2;
-  return Boolean(v);
-}
-
-function renderStage2() {
+function renderStage1() {
   const paper = state.currentPaper;
   const qs = paper.questions;
   const q = qs[state.qIdx];
+
   document.getElementById('exam-tier-pill').textContent = `${paper.tier === 'basic' ? '🌱 基础巩固卷' : '🎯 校内标准卷'} · 第 ${paper.seq} 套`;
   document.getElementById('exam-progress-txt').textContent = `第 ${state.qIdx + 1} / ${qs.length} 题`;
+  document.getElementById('tier-switch-btn').textContent = paper.tier === 'basic' ? '切到校内标准卷' : '切回基础巩固卷';
 
   document.getElementById('q-dots').innerHTML = qs.map((item, idx) => {
     const cls = ['q-dot', idx === state.qIdx ? 'active' : '', isQuestionFilled(item) ? 'filled' : ''].join(' ');
@@ -1211,26 +895,62 @@ function renderStage2() {
   }).join('');
 
   let bodyHtml = '';
-  if (q.pinyin) {
-    bodyHtml += `<div style="margin:6px 0 8px;"><span class="pinyin-banner">${q.pinyin}</span><span style="font-size:13px;color:var(--muted);">提示：${q.hint}</span></div>`;
-  }
-  if (q.passage) {
-    bodyHtml += `<div class="passage-box"><div class="passage-title">📖 ${q.passageTitle}</div>${q.passage}</div>`;
-  }
+  if (q.kind === 'dictate' || q.kind === 'poemBlind') {
+    const ansObj = state.preAnswers[q.id] || {};
+    const promptTag = q.pinyin ? `<span class="pinyin-banner">${q.pinyin}</span>` : '';
+    const stdBox = ansObj.revealed ? `
+      <div class="std-reveal-box">
+        <div style="font-size:12.5px;font-weight:800;color:#854D0E;">对照标准字形（逐字检查偏旁笔画）：</div>
+        <div class="std-word">${q.target}</div>
+        ${q.lineFull ? `<div style="font-size:13px;color:#475569;">全句：${q.lineFull}</div>` : ''}
+        <div class="judge-row">
+          <button class="judge-btn ${ansObj.selfOk === true ? 'ok-sel' : ''}" onclick="setBlindResult('${q.id}', true)">✓ 我一笔一画全写对了</button>
+          <button class="judge-btn ${ansObj.selfOk === false ? 'err-sel' : ''}" onclick="setBlindResult('${q.id}', false)">✗ 有错字/不会写（进错题本）</button>
+        </div>
+      </div>` : '';
+    const aiBox = ansObj.aiMsg ? `<div class="ai-review-box ${ansObj.selfOk ? 'ok' : 'warn'}">🤖 <strong>AI 识字结果：</strong>${ansObj.aiMsg}</div>` : '';
 
-  if (q.type === 'choice') {
+    bodyHtml += `
+      <div class="prompt-row">
+        ${promptTag}
+        <button class="speak-btn" onclick="speakZh('${q.speak}')">🔊 语音报读</button>
+        <span style="font-size:13px;color:var(--muted);">${q.hint}</span>
+      </div>
+      <div class="tianzige-box">
+        <div class="tz-bar">
+          <span style="font-size:12.5px;font-weight:800;color:#0F766E;">✍️ 田字格盲写区（用电容笔直接写 ${q.cells} 个字）</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="tz-tool active" id="tz-pen-${q.id}" onclick="setTzMode('${q.id}','pen')">✏️ 钢笔</button>
+            <button class="tz-tool" id="tz-eraser-${q.id}" onclick="setTzMode('${q.id}','eraser')">🧽 橡皮</button>
+            <button class="tz-tool" onclick="clearTzCanvas('${q.id}')">清空重写</button>
+          </div>
+        </div>
+        <canvas class="tz-canvas" id="tz-canvas-${q.id}" width="840" height="160"></canvas>
+        <div class="verify-bar">
+          <span style="font-size:12.5px;color:var(--muted);">写完后选一种方式核对字形：</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="ai-btn" id="ai-btn-${q.id}" onclick="aiCheckHandwriting('${q.id}','${q.target}')">🤖 AI 查错别字</button>
+            <button class="primary-btn" style="padding:7px 14px;font-size:13px;" onclick="revealBlindStd('${q.id}')">👁️ 亮出标准字核对</button>
+          </div>
+        </div>
+        ${aiBox}
+        ${stdBox}
+      </div>
+    `;
+  } else if (q.kind === 'choice') {
     const val = state.preAnswers[q.id];
     bodyHtml += `<div class="choice-grid">${q.options.map(o =>
       `<button class="choice-btn ${val === o.k ? 'selected' : ''}" onclick="setAns('${q.id}','${o.k}')">${o.label}</button>`
     ).join('')}</div>`;
-  } else if (q.type === 'tf') {
+  } else if (q.kind === 'tf') {
     const val = state.preAnswers[q.id];
     bodyHtml += `<div class="tf-row">
       <button class="tf-btn ${val === 'T' ? 'selected' : ''}" onclick="setAns('${q.id}','T')">✓ 正确</button>
       <button class="tf-btn ${val === 'F' ? 'selected' : ''}" onclick="setAns('${q.id}','F')">✗ 错误</button>
     </div>`;
-  } else if (q.type === 'reading') {
+  } else if (q.kind === 'reading') {
     const val = state.preAnswers[q.id] || {};
+    bodyHtml += `<div class="passage-box"><div class="passage-title">📖 ${q.passageTitle}</div>${q.passage}</div>`;
     bodyHtml += q.subQs.map(sq => `
       <div class="sub-q-block">
         <div class="sub-q-title">${sq.prompt}</div>
@@ -1241,39 +961,22 @@ function renderStage2() {
     `).join('');
   }
 
-  if (q.handwriteTarget) {
-    const rev = state.aiReviews[q.id];
-    const revHtml = rev ? `<div class="ai-review-box ${rev.ok ? 'ok' : 'warn'}">🤖 <strong>AI 错别字检查：</strong>${rev.msg}</div>` : '';
-    bodyHtml += `
-      <div class="tianzige-box">
-        <div class="tz-bar">
-          <span style="font-size:12.5px;font-weight:800;color:#0F766E;">✍️ 田字格手写练笔区（支持电容笔直接写）</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="tz-tool active" id="tz-pen-${q.id}" onclick="setTzMode('${q.id}','pen')">✏️ 钢笔</button>
-            <button class="tz-tool" id="tz-eraser-${q.id}" onclick="setTzMode('${q.id}','eraser')">🧽 橡皮</button>
-            <button class="tz-tool" onclick="clearTzCanvas('${q.id}')">清空</button>
-            <button class="ai-btn" id="ai-btn-${q.id}" onclick="aiCheckHandwriting('${q.id}','${q.handwriteTarget}')">🤖 AI 查错别字</button>
-          </div>
-        </div>
-        <canvas class="tz-canvas" id="tz-canvas-${q.id}" width="840" height="160"></canvas>
-        ${revHtml}
-      </div>
-    `;
-  }
-
   const filledCount = qs.filter(isQuestionFilled).length;
   const isLast = state.qIdx === qs.length - 1;
   document.getElementById('focus-q-wrap').innerHTML = `
     <div class="focus-card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-        <span class="tag brand">${q.id} · ${q.section}</span>
-        <span class="tag">${KP_META[q.kp].name}</span>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <span class="tag brand">${q.id} · ${q.section}</span>
+          ${q.isRevived ? '<span class="tag revive">🔁 错题本复活复查</span>' : ''}
+        </div>
+        <span class="tag">${q.kp}</span>
       </div>
       <div class="q-stem">${q.stem.replace(/\n/g, '<br>')}</div>
       ${bodyHtml}
       <div class="nav-footer">
         <button class="ghost-btn" ${state.qIdx === 0 ? 'disabled style="opacity:.4"' : ''} onclick="goQ(${state.qIdx - 1})">← 上一题</button>
-        <span style="font-size:12.5px;color:var(--muted);">已答 ${filledCount} / ${qs.length} 题</span>
+        <span style="font-size:12.5px;color:var(--muted);">已核对/已答 ${filledCount} / ${qs.length} 题</span>
         ${isLast
           ? `<button class="green-btn" onclick="submitPreTest()">✅ 交卷批改并领星！</button>`
           : `<button class="primary-btn" onclick="goQ(${state.qIdx + 1})">下一题 →</button>`
@@ -1282,40 +985,53 @@ function renderStage2() {
     </div>
   `;
 
-  if (q.handwriteTarget) initTzCanvas(q.id, 4);
+  if (q.kind === 'dictate' || q.kind === 'poemBlind') initTzCanvas(q.id, q.cells || 4);
 }
 
 function goQ(idx) {
   state.qIdx = Math.max(0, Math.min(state.currentPaper.questions.length - 1, idx));
   saveState();
-  renderStage2();
+  renderStage1();
 }
 function setAns(qid, val) {
   state.preAnswers[qid] = val;
   saveState();
-  renderStage2();
+  renderStage1();
 }
 function setReadingAns(qid, skey, val) {
   if (!state.preAnswers[qid] || typeof state.preAnswers[qid] !== 'object') state.preAnswers[qid] = {};
   state.preAnswers[qid][skey] = val;
   saveState();
-  renderStage2();
+  renderStage1();
+}
+function revealBlindStd(qid) {
+  if (!state.preAnswers[qid] || typeof state.preAnswers[qid] !== 'object') state.preAnswers[qid] = {};
+  state.preAnswers[qid].revealed = true;
+  saveState();
+  renderStage1();
+}
+function setBlindResult(qid, isOk) {
+  if (!state.preAnswers[qid] || typeof state.preAnswers[qid] !== 'object') state.preAnswers[qid] = {};
+  state.preAnswers[qid].revealed = true;
+  state.preAnswers[qid].selfOk = isOk;
+  saveState();
+  renderStage1();
 }
 
 // =========================================================================
-// 6. TIANZIGE CANVAS + OPTIONAL DEEPSEEK VISION HANDWRITING CHECK
+// 5. TIANZIGE CANVAS + OPTIONAL DEEPSEEK VISION CHECK
 // =========================================================================
 const tzState = {};
 function drawTianzigeGrid(ctx, w, h, cells = 4) {
   ctx.save();
   ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(0, 0, w, h);
-  const padY = 12, boxSize = h - padY * 2;
-  const gap = 14;
-  const totalW = cells * boxSize + (cells - 1) * gap;
+  const padY = 12, boxSize = Math.min(h - padY * 2, Math.floor((w - 60) / Math.max(4, cells)));
+  const gap = 12, totalW = cells * boxSize + (cells - 1) * gap;
   const startX = Math.max(12, Math.floor((w - totalW) / 2));
+  const y = Math.floor((h - boxSize) / 2);
   for (let i = 0; i < cells; i++) {
-    const x = startX + i * (boxSize + gap), y = padY;
+    const x = startX + i * (boxSize + gap);
     ctx.strokeStyle = '#99F6E4'; ctx.lineWidth = 2; ctx.setLineDash([]);
     ctx.strokeRect(x, y, boxSize, boxSize);
     ctx.strokeStyle = '#CCFBF1'; ctx.lineWidth = 1.2; ctx.setLineDash([5, 5]);
@@ -1333,7 +1049,6 @@ function initTzCanvas(id, cells = 4) {
   const ctx = cvs.getContext('2d');
   tzState[id] = { mode: 'pen', drawing: false, cells };
   drawTianzigeGrid(ctx, cvs.width, cvs.height, cells);
-
   const getPos = e => {
     const r = cvs.getBoundingClientRect();
     return { x: (e.clientX - r.left) * (cvs.width / r.width), y: (e.clientY - r.top) * (cvs.height / r.height) };
@@ -1341,8 +1056,7 @@ function initTzCanvas(id, cells = 4) {
   cvs.onpointerdown = e => {
     e.preventDefault(); cvs.setPointerCapture(e.pointerId);
     tzState[id].drawing = true;
-    const p = getPos(e);
-    ctx.beginPath(); ctx.moveTo(p.x, p.y);
+    const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y);
   };
   cvs.onpointermove = e => {
     if (!tzState[id].drawing) return;
@@ -1355,7 +1069,6 @@ function initTzCanvas(id, cells = 4) {
   };
   cvs.onpointerup = cvs.onpointercancel = () => { tzState[id].drawing = false; };
 }
-
 function setTzMode(id, mode) {
   if (!tzState[id]) return;
   tzState[id].mode = mode;
@@ -1363,13 +1076,11 @@ function setTzMode(id, mode) {
   if (p) p.classList.toggle('active', mode === 'pen');
   if (er) er.classList.toggle('active', mode === 'eraser');
 }
-
 function clearTzCanvas(id) {
   const cvs = document.getElementById('tz-canvas-' + id);
   if (!cvs) return;
   drawTianzigeGrid(cvs.getContext('2d'), cvs.width, cvs.height, (tzState[id] && tzState[id].cells) || 4);
 }
-
 function loadDsCfg() {
   try {
     const c = JSON.parse(localStorage.getItem(DS_CFG_KEY) || '{}');
@@ -1380,82 +1091,94 @@ function loadDsCfg() {
 async function aiCheckHandwriting(id, targetWord) {
   const cfg = loadDsCfg();
   if (!cfg.key) {
-    showToast('先点右上角「⚙️ 家长区」填入 DeepSeek Key 就能启用手写查错别字哦！');
-    openParentModal();
+    showToast('未配 DeepSeek Key，已为你直接亮出标准字自查！');
+    revealBlindStd(id);
     return;
   }
   const cvs = document.getElementById('tz-canvas-' + id);
   if (!cvs) return;
   const btn = document.getElementById('ai-btn-' + id);
-  if (btn) { btn.disabled = true; btn.textContent = '🔍 识别中...'; }
-
+  if (btn) { btn.disabled = true; btn.textContent = '🔍 批改中...'; }
   try {
-    const dataUrl = cvs.toDataURL('image/jpeg', 0.88);
-    const payload = {
-      model: cfg.model,
-      max_tokens: 800,
-      messages: [{
-        role: 'user',
-        content: [
-          { type: 'text', text: `你是小学五年级语文老师。学生正在田字格里听写词语「${targetWord}」。请仔细识别图片中的手写汉字，判断是否有错别字、漏笔画或多笔画。用简短鼓励的中文回答（不超过45字），先说“完全正确！”或“发现易错字：...”，再指出具体偏旁或笔画。` },
-          { type: 'image_url', image_url: { url: dataUrl } }
-        ]
-      }]
-    };
     const resp = await fetch(`${cfg.base}/chat/completions`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.key}` },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({
+        model: cfg.model,
+        max_tokens: 600,
+        messages: [{
+          role: 'user',
+          content: [
+            { type: 'text', text: `你是小学五年级语文老师。学生盲写词语/诗句「${targetWord}」。请识别图片手写汉字，判断是否完全写对（无错别字、无漏笔）。用不超过40字简短中文先说“完全正确！”或“有错别字：”，再指出具体哪个字。` },
+            { type: 'image_url', image_url: { url: cvs.toDataURL('image/jpeg', 0.88) } }
+          ]
+        }]
+      })
     });
     const json = await resp.json();
-    const msg = json?.choices?.[0]?.message?.content || json?.choices?.[0]?.message?.reasoning_content || '识别完成，请对照标准字形检查。';
-    const isOk = msg.includes('完全正确') || msg.includes('写得非常正确') || (msg.includes('正确') && !msg.includes('不正确'));
-    state.aiReviews[id] = { ok: isOk, msg: msg.trim() };
+    const msg = (json?.choices?.[0]?.message?.content || json?.choices?.[0]?.message?.reasoning_content || '已识别').trim();
+    const isOk = msg.includes('完全正确') || (msg.includes('正确') && !msg.includes('有错') && !msg.includes('不正确'));
+    if (!state.preAnswers[id] || typeof state.preAnswers[id] !== 'object') state.preAnswers[id] = {};
+    state.preAnswers[id].revealed = true;
+    state.preAnswers[id].aiMsg = msg;
+    state.preAnswers[id].selfOk = isOk;
     saveState();
-    if (document.getElementById('stage-2').classList.contains('active')) renderStage2();
-    else renderStage3();
+    renderStage1();
   } catch (err) {
-    showToast('AI 识字请求失败：' + (err.message || '请检查网络或 Key'));
+    showToast('AI 请求失败，改用标准字自查：' + (err.message || ''));
+    revealBlindStd(id);
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = '🤖 AI 查错别字'; }
   }
 }
 
 // =========================================================================
-// 7. GRADING + STAR REWARDS + STAGE 3 DIFFERENTIATED MICRO-LOOP
+// 6. GRADING + CROSS-PAPER WRONG BOOK + STAGE 2 DIRECT REPAIR CARDS
 // =========================================================================
+function updateWrongBookOnSubmit(q, isOk) {
+  const idx = state.wrongBook.findIndex(w => w.key === q.key);
+  if (isOk) {
+    if (idx !== -1) {
+      state.wrongBook[idx].streak += 1;
+      if (state.wrongBook[idx].streak >= 2) state.wrongBook.splice(idx, 1); // Graduated!
+    }
+  } else {
+    if (idx !== -1) {
+      state.wrongBook[idx].streak = 0;
+    } else {
+      state.wrongBook.push({ key: q.key, kind: q.kind, kp: q.kp, streak: 0, addedAt: formatNow() });
+    }
+  }
+}
+
 function submitPreTest() {
   const paper = state.currentPaper;
   const qs = paper.questions;
   const unfilled = qs.filter(q => !isQuestionFilled(q)).length;
-  if (unfilled > 0 && !confirm(`还有 ${unfilled} 题没做完，确定现在直接交卷批改吗？`)) return;
+  if (unfilled > 0 && !confirm(`还有 ${unfilled} 题未作答/未核对，确定直接交卷吗？`)) return;
 
   let correct = 0;
-  const weakSet = new Set();
-  const wrongDetails = [];
+  const wrongItems = [];
   qs.forEach(q => {
     let ok = false;
-    if (q.type === 'reading') {
+    if (q.kind === 'dictate' || q.kind === 'poemBlind') {
+      ok = Boolean(state.preAnswers[q.id] && state.preAnswers[q.id].selfOk === true);
+    } else if (q.kind === 'reading') {
       const v = state.preAnswers[q.id] || {};
       ok = q.subQs.every(sq => v[sq.key] === sq.answer);
     } else {
       ok = state.preAnswers[q.id] === q.answer;
     }
+    updateWrongBookOnSubmit(q, ok);
     if (ok) correct++;
-    else {
-      weakSet.add(q.kp);
-      wrongDetails.push({ qid: q.id, kp: q.kp, stem: q.stem, exp: q.exp });
-    }
+    else wrongItems.push(q);
   });
 
   const score = correct * 10;
   state.score = score;
-  state.weakKps = Array.from(weakSet);
-  state.wrongDetails = wrongDetails;
+  state.wrongItems = wrongItems;
   state.preSubmitted = true;
-  state.activeKp = state.weakKps[0] || 'KP1';
 
-  // Award stars (anti-farming by unique paperId)
   let earned = 0;
   if (!state.awardedPapers.includes(paper.paperId)) {
     earned = calcExamStars(paper.tier, score);
@@ -1469,211 +1192,112 @@ function submitPreTest() {
   state.lastEarnedStars = earned;
   saveState();
 
-  updateStarPill();
-  updateWarmupBadges();
-  document.getElementById('tab-2').classList.add('done');
-  document.getElementById('tab-3').classList.remove('locked');
-  jumpStage(3);
-  if (earned > 0) showToast(`🎉 考了 ${score} 分！成功赢得 +${earned} 颗星星！`);
+  updateTopBadges();
+  document.getElementById('tab-1').classList.add('done');
+  document.getElementById('tab-2').classList.remove('locked');
+  jumpStage(2);
+  if (earned > 0) showToast(`🎉 考了 ${score} 分！赢得 +${earned} 颗星星！`);
 }
 
-function getPostQuestionsForKp(kpId) {
-  const round = state.postRoundByKp[kpId] || 0;
-  const key = `${kpId}_${round}`;
-  if (!state.postBankCache[key]) {
-    state.postBankCache[key] = generateMicroPostPair(kpId, round);
-    saveState();
-  }
-  return state.postBankCache[key];
-}
-
-function selectKp(kpId) {
-  state.activeKp = kpId;
-  saveState();
-  renderStage3();
-}
-
-function switchPoem(poemKey) {
-  state.activePoemKey = poemKey;
-  saveState();
-  renderStage3();
-}
-
-function toggleDissect(kpId) {
-  state.dissectLit[kpId] = !state.dissectLit[kpId];
-  saveState();
-  renderStage3();
-}
-
-function setPostAns(qid, val) {
-  state.postAnswers[qid] = val;
-  saveState();
-  renderStage3();
-}
-
-function refreshSingleKpPair(kpId) {
-  state.postRoundByKp[kpId] = (state.postRoundByKp[kpId] || 0) + 1;
-  state.kpChecked[kpId] = false;
-  saveState();
-  renderStage3();
-  showToast(`🔄 已为「${KP_META[kpId].short}」换好 2 道新题！`);
-}
-
-function checkSingleKpPass(kpId) {
-  const pair = getPostQuestionsForKp(kpId);
-  const allRight = pair.every(q => state.postAnswers[q.id] === q.answer);
-  state.kpChecked[kpId] = true;
-  if (allRight && !state.fixedKps.includes(kpId)) {
-    state.fixedKps.push(kpId);
-    // Check if ALL weak KPs are now fixed -> award +1 repair bonus star!
-    const allWeakFixed = state.weakKps.length > 0 && state.weakKps.every(k => state.fixedKps.includes(k));
-    if (allWeakFixed && !state.awardedRepairs.includes(state.currentPaper.paperId)) {
-      state.awardedRepairs.push(state.currentPaper.paperId);
-      state.stars += 1;
-      updateStarPill();
-      showToast('🌟 全部薄弱点修补通关！额外奖励 +1 颗修补之星！');
-    } else {
-      showToast(`🎉 「${KP_META[kpId].name}」2 题全对，变绿通关！`);
-    }
+function markCardRepaired(qKey) {
+  if (!state.repairedKeys.includes(qKey)) state.repairedKeys.push(qKey);
+  const allDone = state.wrongItems.length > 0 && state.wrongItems.every(w => state.repairedKeys.includes(w.key));
+  if (allDone && !state.awardedRepairs.includes(state.currentPaper.paperId)) {
+    state.awardedRepairs.push(state.currentPaper.paperId);
+    state.stars += 1;
+    updateTopBadges();
+    showToast('🌟 本卷全部错题已修补！额外奖励 +1 颗修补之星！');
+  } else {
+    showToast('✓ 已修补并记住，下次新卷会回来复查哦！');
   }
   saveState();
-  renderStage3();
+  renderStage2();
 }
 
-function buildDifferentiatedGuideHtml(kp) {
-  if (kp.mode === 'card' || kp.mode === 'card-write') {
-    const cardsHtml = kp.contrasts.map(c => `
-      <div class="contrast-card">
-        <div class="cc-row"><span class="cc-good">✓ ${c.good}</span><span class="cc-bad">✗ ${c.bad}</span></div>
-        <div class="cc-tip">${c.tip}</div>
-      </div>
-    `).join('');
-    let writeHtml = '';
-    if (kp.mode === 'card-write') {
-      const rev = state.aiReviews['KP2_PAD'];
-      const revHtml = rev ? `<div class="ai-review-box ${rev.ok ? 'ok' : 'warn'}">🤖 <strong>AI 错别字检查：</strong>${rev.msg}</div>` : '';
-      writeHtml = `
-        <div class="tianzige-box">
-          <div class="tz-bar">
-            <span style="font-size:12.5px;font-weight:800;color:#0F766E;">✍️ 错字手写巩固（对着红绿卡在田字格写一遍：应接不暇 / 心旷神怡）</span>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="tz-tool active" id="tz-pen-KP2_PAD" onclick="setTzMode('KP2_PAD','pen')">✏️ 钢笔</button>
-              <button class="tz-tool" id="tz-eraser-KP2_PAD" onclick="setTzMode('KP2_PAD','eraser')">🧽 橡皮</button>
-              <button class="tz-tool" onclick="clearTzCanvas('KP2_PAD')">清空</button>
-              <button class="ai-btn" id="ai-btn-KP2_PAD" onclick="aiCheckHandwriting('KP2_PAD','应接不暇')">🤖 AI 查错别字</button>
-            </div>
-          </div>
-          <canvas class="tz-canvas" id="tz-canvas-KP2_PAD" width="840" height="160"></canvas>
-          ${revHtml}
-        </div>
-      `;
-    }
-    return `
-      <div class="mnemonic-box">💡 ${kp.mnemonic}</div>
-      <div class="contrast-grid">${cardsHtml}</div>
-      ${writeHtml}
-    `;
-  }
-
-  if (kp.mode === 'video') {
-    const activePoem = kp.poems.find(p => p.key === state.activePoemKey) || kp.poems[0];
-    const tabsHtml = kp.poems.map(p =>
-      `<button class="poem-tab ${p.key === activePoem.key ? 'active' : ''}" onclick="switchPoem('${p.key}')">${p.title} · ${p.duration}</button>`
-    ).join('');
-    const src = `https://player.bilibili.com/player.html?bvid=${activePoem.bvid}&cid=${activePoem.cid}&page=1&danmaku=0&high_quality=1&autoplay=0`;
-    return `
-      <div class="mnemonic-box">💡 ${kp.mnemonic}</div>
-      <div class="poem-tabs">${tabsHtml}</div>
-      <div class="video-shell">
-        <div class="video-meta">
-          <span>🎬 ${activePoem.title} ${activePoem.author} · ${activePoem.up}（${activePoem.duration}）</span>
-          <a href="https://www.bilibili.com/video/${activePoem.bvid}/" target="_blank" rel="noopener">↗ B站原页打开</a>
-        </div>
-        <div class="video-ratio">
-          <iframe src="${src}" allowfullscreen="true" scrolling="no" referrerpolicy="no-referrer"></iframe>
-        </div>
-      </div>
-      <div class="poem-text-card">
-        <div style="font-weight:800;color:var(--brand-dark);margin-bottom:4px;">📜 原文与易错红灯字（红字必盯紧偏旁）</div>
-        <div>${activePoem.lines}</div>
-        <div class="diag-box" style="margin-top:8px;">🎯 <strong>画面与考点：</strong>${activePoem.focus}</div>
-      </div>
-    `;
-  }
-
-  // method mode (KP4 & KP6): Interactive sentence highlighter + 3-step formula!
-  const lit = Boolean(state.dissectLit[kp.id]);
-  return `
-    <div class="mnemonic-box">💡 ${kp.mnemonic}</div>
-    <div class="dissect-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <strong style="color:#1E40AF;">🔍 ${kp.exampleTitle}</strong>
-        <button class="primary-btn" style="padding:8px 15px;font-size:13px;" onclick="toggleDissect('${kp.id}')">
-          ${lit ? '🙈 收起高亮拆解' : '✨ 点一下：高亮关键词 &amp; 亮出 3 步采分公式'}
-        </button>
-      </div>
-      <div class="dissect-sent">${lit ? kp.litHtml : kp.rawHtml}</div>
-      <div style="font-size:12.5px;color:#475569;font-weight:700;">阅卷老师给分 3 步模板：</div>
-      <div class="formula-steps">
-        ${kp.steps.map(st => `<div class="f-step ${lit ? 'lit' : ''}"><strong>${st.title}</strong>${st.desc}</div>`).join('')}
-      </div>
-    </div>
-  `;
-}
-
-function renderStage3() {
+function renderStage2() {
   const paper = state.currentPaper;
-  const kp = KP_META[state.activeKp] || KP_META.KP1;
-  const kpIsWeak = state.weakKps.includes(kp.id);
-  const kpFixed = state.fixedKps.includes(kp.id);
-  const pair = getPostQuestionsForKp(kp.id);
-  const checked = Boolean(state.kpChecked[kp.id]);
-  const allRight = pair.every(q => state.postAnswers[q.id] === q.answer);
-
   const starText = state.lastEarnedStars > 0
     ? `⭐ 本卷赢得 +${state.lastEarnedStars} 颗星`
-    : (state.score >= 80 ? '⭐ 本卷已计过星星（换新卷可再赢星）' : '💪 差一点就到 80 分拿星啦，修补完再刷一套！');
+    : (state.score >= 80 ? '⭐ 本卷已计星（换新卷可继续赢星）' : '💪 满 80 分就能拿星，补完下面错题再刷一套！');
 
-  const radarHtml = Object.values(KP_META).map(item => {
-    const isW = state.weakKps.includes(item.id), isF = state.fixedKps.includes(item.id);
-    const cls = ['kp-chip', isF ? 'fixed' : (isW ? 'weak' : ''), item.id === kp.id ? 'active' : ''].join(' ');
-    const badge = isF ? '<span class="tag ok">✓ 已变绿</span>' : (isW ? '<span class="tag err">⚠️ 待修补</span>' : '<span class="tag">已掌握</span>');
-    return `<button class="${cls}" onclick="selectKp('${item.id}')">${badge}<span class="ktitle">${item.short}</span></button>`;
-  }).join('');
+  let cardsHtml = '';
+  if (state.wrongItems.length === 0) {
+    cardsHtml = `<div class="card" style="background:#F0FDF4;border-color:#86EFAC;color:#14532D;">
+      🎉 <strong>本套 10 题全对满分！</strong>如果有历史错题本里的题目，也已记入连续答对次数。直接点右上角「🔄 再做一套新卷」吧！
+    </div>`;
+  } else {
+    cardsHtml = state.wrongItems.map((q, idx) => {
+      const done = state.repairedKeys.includes(q.key);
+      let body = '';
+      if (q.kind === 'dictate' || q.kind === 'poemBlind') {
+        const padId = `REP_${q.id}`;
+        body = `
+          <div class="mnemonic-box">💡 偏旁记忆抓手：${q.mnemonic}</div>
+          <div style="font-size:22px;font-weight:900;color:#B91C1C;letter-spacing:3px;margin:4px 0;">标准字形：${q.target}</div>
+          <div class="tianzige-box">
+            <div class="tz-bar">
+              <span style="font-size:12.5px;font-weight:800;color:#0F766E;">✍️ 对着标准字在田字格重写 1 遍加深肌肉记忆</span>
+              <button class="tz-tool" onclick="clearTzCanvas('${padId}')">清空</button>
+            </div>
+            <canvas class="tz-canvas" id="tz-canvas-${padId}" width="840" height="150"></canvas>
+          </div>
+          <div style="text-align:right;margin-top:10px;">
+            <button class="green-btn" style="padding:8px 16px;font-size:13.5px;" onclick="markCardRepaired('${q.key}')">${done ? '✓ 已修补记住' : '✅ 我已重写 1 遍，记住了！'}</button>
+          </div>
+        `;
+      } else if (q.poemKey && POEM_VIDEOS[q.poemKey]) {
+        const pv = POEM_VIDEOS[q.poemKey];
+        const src = `https://player.bilibili.com/player.html?bvid=${pv.bvid}&cid=${pv.cid}&page=1&danmaku=0&high_quality=1&autoplay=0`;
+        body = `
+          <div class="mnemonic-box">🎯 考点解析：${q.exp}</div>
+          <div class="video-shell">
+            <div class="video-meta">
+              <span>🎬 ${pv.title} ${pv.author} · 墨语动画（${pv.duration}）</span>
+              <a href="https://www.bilibili.com/video/${pv.bvid}/" target="_blank" rel="noopener">↗ B站原页打开</a>
+            </div>
+            <div class="video-ratio"><iframe src="${src}" allowfullscreen="true" scrolling="no" referrerpolicy="no-referrer"></iframe></div>
+          </div>
+          <div style="font-size:13px;color:#475569;margin-top:6px;">📌 画面要点：${pv.tip}</div>
+          <div style="text-align:right;margin-top:10px;">
+            <button class="green-btn" style="padding:8px 16px;font-size:13.5px;" onclick="markCardRepaired('${q.key}')">${done ? '✓ 已看完并记住' : '✅ 看完画面了，记住了！'}</button>
+          </div>
+        `;
+      } else if (q.kp === 'KP4' || q.kp === 'KP6') {
+        body = `
+          <div class="mnemonic-box">🔍 原题采分复盘：${q.exp}</div>
+          <div style="font-size:13px;font-weight:800;color:#1E40AF;">动静描写 / 微阅读 3 步采分模板：</div>
+          <div class="formula-steps">
+            <div class="f-step"><strong>① 点手法</strong>点明「静态描写 / 动态描写 / 动静结合」</div>
+            <div class="f-step"><strong>② 写特点</strong>静写形态茂盛/宁静；动写生机勃勃/热闹</div>
+            <div class="f-step"><strong>③ 落情感</strong>表达对自然美景的「喜爱与赞美」</div>
+          </div>
+          <div style="text-align:right;margin-top:10px;">
+            <button class="green-btn" style="padding:8px 16px;font-size:13.5px;" onclick="markCardRepaired('${q.key}')">${done ? '✓ 已掌握模板' : '✅ 模板记住了！'}</button>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="mnemonic-box">⚡ 10秒红绿对比抓手：${q.exp}</div>
+          <div style="text-align:right;margin-top:8px;">
+            <button class="green-btn" style="padding:8px 16px;font-size:13.5px;" onclick="markCardRepaired('${q.key}')">${done ? '✓ 已记住' : '✅ 记住了！'}</button>
+          </div>
+        `;
+      }
 
-  const wrongHtml = state.wrongDetails.length === 0
-    ? `<div class="card" style="background:#F0FDF4;border-color:#86EFAC;color:#14532D;">🎉 <strong>太棒了！本套 10 题全对满分！</strong>可以随时点上方「🔄 再做一套新卷」继续冲击更多星星！</div>`
-    : `<div class="card"><strong style="display:block;margin-bottom:8px;">📋 本卷错题精准复盘（共 ${state.wrongDetails.length} 题）：</strong>${state.wrongDetails.map(w =>
-        `<div class="wrong-item"><strong>${w.qid}（${KP_META[w.kp].short}）：</strong>${w.exp}</div>`
-      ).join('')}</div>`;
+      return `
+        <div class="repair-card ${done ? 'done' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <strong style="font-size:15.5px;">错题 ${idx + 1} · ${q.id}（${q.section}）</strong>
+            <span class="tag ${done ? 'ok' : 'err'}">${done ? '✓ 已修补 · 已记入错题本复查' : '⚠️ 已记入错题复活本'}</span>
+          </div>
+          <div style="font-size:14px;color:#475569;margin-top:4px;">${q.stem.replace(/\n/g,' ')}</div>
+          ${body}
+        </div>
+      `;
+    }).join('');
+  }
 
-  const mqHtml = pair.map(q => {
-    const val = state.postAnswers[q.id];
-    const ok = val === q.answer;
-    const pHtml = q.passage ? `<div class="passage-box"><div class="passage-title">📖 ${q.passageTitle}</div>${q.passage}</div>` : '';
-    const inputHtml = q.type === 'tf'
-      ? `<div class="tf-row">
-          <button class="tf-btn ${val === 'T' ? 'selected' : ''}" onclick="setPostAns('${q.id}','T')">✓ 正确</button>
-          <button class="tf-btn ${val === 'F' ? 'selected' : ''}" onclick="setPostAns('${q.id}','F')">✗ 错误</button>
-        </div>`
-      : `<div class="choice-grid">${q.options.map(o =>
-          `<button class="choice-btn ${val === o.k ? 'selected' : ''}" onclick="setPostAns('${q.id}','${o.k}')">${o.label}</button>`
-        ).join('')}</div>`;
-    const fb = checked
-      ? (ok ? `<div style="margin-top:8px;color:var(--green);font-weight:800;font-size:13.5px;">✅ 答对啦！${q.exp}</div>`
-            : `<div class="diag-box">❌ <strong>再看一眼抓手：</strong>${q.exp}</div>`)
-      : '';
-    return `<div class="mq-item">${pHtml}<div style="font-weight:700;font-size:15.5px;margin-bottom:8px;">${q.stem.replace(/\n/g,'<br>')}</div>${inputHtml}${fb}</div>`;
-  }).join('');
-
-  const modeCls = kp.mode === 'video' ? 'mode-video' : (kp.mode === 'method' ? 'mode-method' : 'mode-card');
-  const statusBanner = checked
-    ? (allRight
-      ? `<div style="margin-top:10px;padding:10px 14px;border-radius:12px;background:#DCFCE7;color:#14532D;font-weight:800;">🏆 恭喜！本考点 2 题全对，雷达已变绿通关！</div>`
-      : `<div style="margin-top:10px;padding:10px 14px;border-radius:12px;background:#FEE2E2;color:#991B1B;font-weight:800;">还有题目没踩对，看看上面黄色抓手提示再改选一次，或点「🔄 再换 2 道新题」重练！</div>`)
-    : '';
-
-  document.getElementById('stage3-content').innerHTML = `
+  document.getElementById('stage2-content').innerHTML = `
     <div class="score-banner">
       <div>
         <div style="font-size:13px;opacity:.9;">${paper.tier === 'basic' ? '🌱 基础巩固卷' : '🎯 校内标准卷'} · 第 ${paper.seq} 套成绩单</div>
@@ -1681,51 +1305,25 @@ function renderStage3() {
         <div class="star-award-chip">${starText}</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="top-btn" style="background:rgba(255,255,255,.22);padding:9px 14px;" onclick="openHonorModal()">🏆 看荣誉本</button>
+        <button class="top-btn" style="background:rgba(255,255,255,.22);padding:9px 14px;" onclick="openWrongBookModal()">📕 错题本 (${state.wrongBook.length})</button>
         <button class="top-btn" style="background:#FEF3C7;color:#92400E;border-color:#FDE68A;padding:9px 14px;" onclick="startFreshPaper(state.tier)">🔄 再做一套新卷</button>
       </div>
     </div>
-
-    <div style="font-size:13.5px;font-weight:800;color:#475569;margin-bottom:8px;">📡 考点雷达（点击任意考点切换，红色为本次待修补）：</div>
-    <div class="kp-radar">${radarHtml}</div>
-    ${wrongHtml}
-
-    <div class="micro-shell">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-        <h2 style="margin:0;font-size:18px;">🎯 ${kp.name}</h2>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <span class="mode-badge ${modeCls}">${kp.modeLabel}</span>
-          ${kpFixed ? '<span class="tag ok">🏆 已变绿通关</span>' : (kpIsWeak ? '<span class="tag err">⚠️ 薄弱待修补</span>' : '<span class="tag">✓ 巩固复习</span>')}
-        </div>
-      </div>
-      ${buildDifferentiatedGuideHtml(kp)}
-      <div class="micro-quiz-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <strong style="font-size:15.5px;">⚡ 趁热打铁：立刻做 2 题检验通关！</strong>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button class="refresh-btn" onclick="refreshSingleKpPair('${kp.id}')">🔄 再换 2 道新题</button>
-            <span class="tag ok">2题全对即变绿</span>
-          </div>
-        </div>
-        ${mqHtml}
-        <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-          <button class="green-btn" onclick="checkSingleKpPass('${kp.id}')">✅ 检验本考点是否通关</button>
-        </div>
-        ${statusBanner}
-      </div>
-    </div>
+    ${cardsHtml}
   `;
 
-  if (kp.mode === 'card-write') initTzCanvas('KP2_PAD', 4);
+  state.wrongItems.forEach(q => {
+    if (q.kind === 'dictate' || q.kind === 'poemBlind') initTzCanvas(`REP_${q.id}`, q.cells || 4);
+  });
 }
 
 // =========================================================================
-// 8. PARENT MODAL + DEMO SIMULATION
+// 7. PARENT MODAL + DEMO SIMULATION
 // =========================================================================
 function updateParentCfgBadge() {
   const cfg = loadDsCfg();
   const el = document.getElementById('parent-cfg-badge');
-  el.textContent = cfg.key ? '✓ 已配 DeepSeek 视觉 Key' : '未配置 Key（不影响基础判分）';
+  el.textContent = cfg.key ? '✓ 已配 DeepSeek 视觉 Key' : '未配置 Key（可用标准字自查）';
   el.className = 'tag ' + (cfg.key ? 'ok' : '');
 }
 function openParentModal() {
@@ -1756,11 +1354,16 @@ function fillDemoErrors() {
   startFreshPaper('standard');
   const qs = state.currentPaper.questions;
   qs.forEach((q, idx) => {
-    if (idx === 1 || idx === 3) {
-      // Deliberate errors on Q2 (KP2 字形) and Q4 (KP3 古诗词) -> 80分 (+2⭐)
+    if (idx === 0) {
+      // Deliberate blind-write error on Q1
+      state.preAnswers[q.id] = { revealed: true, selfOk: false };
+    } else if (idx === 4) {
+      // Deliberate error on Q5 (poem understanding)
       const wrongOpt = q.options.find(o => o.k !== q.answer);
       state.preAnswers[q.id] = wrongOpt.k;
-    } else if (q.type === 'reading') {
+    } else if (q.kind === 'dictate' || q.kind === 'poemBlind') {
+      state.preAnswers[q.id] = { revealed: true, selfOk: true };
+    } else if (q.kind === 'reading') {
       const obj = {};
       q.subQs.forEach(sq => { obj[sq.key] = sq.answer; });
       state.preAnswers[q.id] = obj;
@@ -1772,24 +1375,23 @@ function fillDemoErrors() {
   submitPreTest();
 }
 
-function resetStarsAndHistory() {
-  if (!confirm('确定清空全部累计星星、称号和交卷历史记录吗？')) return;
+function resetAllData() {
+  if (!confirm('确定清空全部累计星星、错题复活本和历史记录吗？')) return;
   state.stars = 0; state.awardedPapers = []; state.awardedRepairs = []; state.history = [];
-  state.tierBest = { basic: null, standard: null };
+  state.wrongBook = []; state.tierBest = { basic: null, standard: null };
   saveState();
-  updateStarPill();
-  updateWarmupBadges();
-  showToast('已重置全部星星与历史记录');
+  updateTopBadges();
+  showToast('已清空星星与错题本');
 }
 
 // === INIT ===
-updateStarPill();
-updateWarmupBadges();
+updateTopBadges();
 updateParentCfgBadge();
 if (state.preSubmitted) {
-  document.getElementById('tab-2').classList.add('done');
-  document.getElementById('tab-3').classList.remove('locked');
+  document.getElementById('tab-1').classList.add('done');
+  document.getElementById('tab-2').classList.remove('locked');
 }
+renderStage1();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }

@@ -1,4 +1,4 @@
-const CACHE = 'cn-u7-v10';
+const CACHE = 'cn-u7-v20';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
